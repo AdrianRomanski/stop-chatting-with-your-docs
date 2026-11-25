@@ -9,10 +9,7 @@ import { useId } from 'vue'
  * implements. The slide names two ports at most, the ones that matter, never "+ N more" (all of them:
  * adapter-vault-mcp McpVault: NotesRepository, Library, SessionLog, VaultFiling; adapter-ollama:
  * SparringPartner + 6 more, the synthesis, structure, study, elaboration and teach partners and the style
- * classifier; gemini · Judge; local-state · PendingJudgements, Clock). The application: one use case per
- * command (read, synthesize, group, generate, spar, judge, study, elaborate, due, teach, climb). Every arrow points inward. Then an arrow tries to point
- * out from the domain to an adapter, turns red with a ✕ and fades: "Architecture is protected by [Nx logo] enforce module boundaries"
- * (@nx/enforce-module-boundaries), plain text under the hexagon. Static: no motion, all of it shown at once. No props.
+ * classifier; gemini · Judge; local-state · PendingJudgements, Clock). Every arrow points inward. Static: no motion. No props.
  */
 const at = (_t: number) => true
 const uid = useId()
@@ -20,8 +17,6 @@ const id = (name: string) => `kt-clayers-${name}-${uid}`
 
 // flat-top hexagons around (CX, CY)
 const CX = 380
-/** the Nx line: where "protected by" ends and the logo starts (measured: the whole line centred on CX) */
-const NX = { x: CX - 21 }
 const CY = 215
 const R = 180
 const RI = 100
@@ -41,6 +36,8 @@ const styles = ['feynman', 'socratic', 'cornell', 'devil'].map((name, i) => ({
   on: 0.9 + i * 0.12,
 }))
 
+
+
 const AX = 690
 const AW = 200
 const AH = 70
@@ -57,14 +54,11 @@ const adapters = [
 </script>
 
 <template>
-  <svg class="kt-clayers" viewBox="0 0 900 430" role="img"
-    aria-label="Ports and adapters: the application hexagon with the domain inside, holding the four coaching styles: feynman, socratic, cornell, devil. On the driving side the terminal and the cli, the composition root. The application has one use case per command. On the driven side four adapters plug into the application's ports: vault-mcp for coach-vault, the vault server over MCP, ollama for Gemma's seven partners, gemini for Argon, local-state for the queue and the clock. Every arrow points inward; an arrow pointing out from the domain is rejected: architecture is protected by Nx enforce module boundaries.">
+  <svg class="kt-clayers" viewBox="0 0 900 390" role="img"
+    aria-label="Ports and adapters: the application hexagon with the domain inside, holding the four coaching styles: feynman, socratic, cornell, devil. On the driving side the terminal and the cli, the composition root. On the driven side four adapters plug into the application's ports: vault-mcp for coach-vault, the vault server over MCP, ollama for Gemma's seven partners, gemini for Argon, local-state for the queue and the clock. Every arrow points inward.">
     <defs>
       <marker :id="id('head')" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
         <path d="M1 1 L 9 5 L 1 9" class="kt-clayers__head" />
-      </marker>
-      <marker :id="id('bad')" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-        <path d="M1 1 L 9 5 L 1 9" class="kt-clayers__head is-bad" />
       </marker>
     </defs>
 
@@ -79,9 +73,8 @@ const adapters = [
     <!-- application -->
     <g class="kt-clayers__part" :class="{ 'is-on': at(0.1) }">
       <polygon :points="hex(R)" class="kt-clayers__hex" />
-      <solar-routing-2-bold-duotone :x="CX - 14" y="64" width="26" height="26" class="kt-clayers__icon is-good" />
-      <text :x="CX" y="106" text-anchor="middle" class="kt-clayers__name">application</text>
-      <text :x="CX" y="121" text-anchor="middle" class="kt-clayers__does">one use case per command</text>
+      <solar-routing-2-bold-duotone :x="CX - 14" y="70" width="26" height="26" class="kt-clayers__icon is-good" />
+      <text :x="CX" y="118" text-anchor="middle" class="kt-clayers__name">application</text>
     </g>
 
     <!-- domain -->
@@ -121,22 +114,6 @@ const adapters = [
       <text :x="AX + 52" :y="a.cy + 17" class="kt-clayers__tech" :class="`is-${a.tone}`">{{ a.tech }}</text>
     </g>
 
-    <!-- an arrow that points the wrong way: rejected -->
-    <g class="kt-clayers__wrong" :class="{ 'is-on': at(2.6), 'is-bad': at(3.0) }">
-      <path :d="`M${CX + RI + 4} ${CY} C ${CX + 200} ${CY}, ${AX - 80} ${CY - 6}, ${AX - 4} ${CY - 18}`"
-        class="kt-clayers__up" :marker-end="`url(#${id('bad')})`" />
-      <g :transform="`translate(${CX + 200} ${CY - 2})`">
-        <circle r="13" class="kt-clayers__x" />
-        <path d="M-5 -5 l10 10 M5 -5 l-10 10" class="kt-clayers__xmark" />
-      </g>
-    </g>
-
-    <!-- the boundaries, enforced by Nx -->
-    <g class="kt-clayers__pop" :class="{ 'is-on': at(3.2) }">
-      <text :x="NX.x" y="415" text-anchor="end" class="kt-clayers__nx">Architecture is protected by</text>
-      <image href="/images/logos/nx.svg" :x="NX.x + 7" y="401" width="35" height="19" class="kt-clayers__nxlogo" />
-      <text :x="NX.x + 49" y="415" class="kt-clayers__nx">enforce module boundaries</text>
-    </g>
   </svg>
 </template>
 
@@ -191,28 +168,7 @@ const adapters = [
   stroke-dasharray: 6 5;
 }
 .kt-clayers__head { fill: none; stroke: var(--kt-line-strong); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.kt-clayers__head.is-bad { stroke: var(--kt-bad); }
 
 
-/* the wrong-way arrow */
-.kt-clayers__wrong { opacity: 0; }
-.kt-clayers__wrong.is-on { opacity: 1; }
-.kt-clayers__up { fill: none; stroke: var(--kt-subtle); stroke-width: 2.2; stroke-dasharray: 6 5; }
-.kt-clayers__wrong.is-bad .kt-clayers__up { stroke: var(--kt-bad); }
-.kt-clayers__x { fill: var(--kt-bad); opacity: 0; }
-.kt-clayers__xmark { stroke: var(--kt-bg); stroke-width: 2.8; stroke-linecap: round; opacity: 0; }
-.kt-clayers__wrong.is-bad .kt-clayers__x,
-.kt-clayers__wrong.is-bad .kt-clayers__xmark { opacity: 1; }
-
-/* the Nx line, after the red arrow */
-.kt-clayers__pop {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.kt-clayers__pop.is-on { opacity: 1; transform: none; }
-.kt-clayers__nx { font-size: 17px; font-weight: 700; fill: var(--kt-fg); }
-/* the official Nx logo is near-black: shown white on the dark slide */
-.kt-clayers__nxlogo { filter: invert(1); }
 
 </style>

@@ -64,7 +64,7 @@ const confetti = Array.from({ length: 14 }, (_, i) => {
 
 // --- each block, once landed, in the colors of the books behind it, as vertical stripes (as on the later
 // climb checkpoints): Building a Second Brain blue, Make It Stick green, the styles' books and Feynman's
-// Mental Models yellow, Tomorrowmind white. Here colors only, no labels: the books come later in the workshop.
+// Mental Models yellow, Tomorrowmind white. Here colors only, no labels: the books come later in the talk.
 const STRIPES = [
   ['basb', 'tm'], ['basb', 'mis', 'tm'], ['basb', 'mis', 'tm'],
   ['mis', 'style', 'tm'], ['mis', 'style', 'tm'], ['mis', 'style', 'tm'],

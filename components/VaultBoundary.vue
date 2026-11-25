@@ -12,11 +12,12 @@ import { useId } from 'vue'
  * MCP; a comic speech bubble from him: "YOU SHALL NOT PASS!". Right, the vault, hexagonal since
  * ADR-AIC-0052 (2026-11-20): coach-vault, the MCP server and the vault's composition root, driving
  * the vault's own hexagon (application, domain inside), the same drawing as the coach's, smaller;
- * from it the fs adapter (a violet "fs" tab on the wire) to Obsidian. The climb board and the other
- * vault adapters are on the VaultLayers slide, not here. Far right, "Skills"
+ * from it the files adapter (adapter-fs; a violet "files" tab on the wire) to Obsidian. Under the hexagon, the vault
+ * view (Angular logo, "layered"), the Angular app of ADR-AIC-0059, driving the hexagon over HTTP.
+ * The other vault adapters are on VaultLayers, the view's layers on ViewLayers. Far right, "Skills"
  * and the logos of five agents that run them (Antigravity, Claude, OpenAI Codex, Cursor, Kiro) reaching the same server, and Obsidian, the notes
- * the vault reads and writes through its fs adapter; under it a credit pill: Kirill's photo, "vault engine by Kirill". Logos: Antigravity, MCP, Ollama, OpenAI, Cursor and Claude
- * from LobeHub icons, ng-diagram from ngdiagram.dev; the Gandalf still is the classic frame from
+ * the vault reads and writes through its files adapter; under it a credit pill: Kirill's photo, "vault engine by Kirill". Logos: Angular from Simple Icons, Antigravity, MCP, Ollama, OpenAI, Cursor and Claude
+ * from LobeHub icons; the Gandalf still is the classic frame from
  * The Fellowship of the Ring (imgflip template), cropped. 940 × 400, drawn at ~1:1. No props.
  */
 const uid = useId()
@@ -36,7 +37,9 @@ const GATE = { top: CY - 30, bottom: CY + 30 }
 const V = { x: 540, w: 238 }
 const A = { x: 790, w: 150 }
 /** the vault's hexagon, under coach-vault (ADR-AIC-0052) */
-const VH = { cx: V.x + V.w / 2, cy: CY + 130, r: 80, ri: 42 }
+const VH = { cx: V.x + V.w / 2, cy: CY + 118, r: 74, ri: 38 }
+/** the Angular vault view under it, driving it over HTTP (ADR-AIC-0059) */
+const VW = { y: 350, h: 48 }
 const GANDALF = { x: WALL - 60, y: -16, w: 120, h: 103 }
 const M = { w: 196, left: CX - 8 - 196, right: CX + 8 }
 const tabs = [
@@ -55,7 +58,7 @@ const agents = [
 
 <template>
   <svg class="kt-eco" viewBox="0 0 940 400" role="img"
-    aria-label="The whole ecosystem. Left, the coach: the cli, the hexagon with application and domain, and vault-mcp, an adapter; under it Gemma on Ollama and Argon in the cloud. In the middle, a wall guarded by Gandalf with the Nx logo: you shall not pass. He says: you shall not pass. The only way through is the gate, MCP. Right, the vault: coach-vault drives the vault's own hexagon, application with the domain inside, the same shape as the coach's. The skills, in Antigravity, Claude Code, Codex, Cursor or Kiro, reach the same server, and the vault's fs adapter reads and writes the notes in Obsidian.">
+    aria-label="The whole ecosystem. Left, the coach: the cli, the hexagon with application and domain, and vault-mcp, an adapter; under it Gemma on Ollama and Argon in the cloud. In the middle, a wall guarded by Gandalf with the Nx logo: you shall not pass. He says: you shall not pass. The only way through is the gate, MCP. Right, the vault: coach-vault drives the vault's own hexagon, application with the domain inside, the same shape as the coach's, and under it the vault view, a layered Angular app, drives it over HTTP. The skills, in Antigravity, Claude Code, Codex, Cursor or Kiro, reach the same server, and the vault's files adapter reads and writes the notes in Obsidian.">
     <defs>
       <marker :id="id('head')" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
         <path d="M1 1 L 9 5 L 1 9" class="kt-eco__head" />
@@ -133,9 +136,17 @@ const agents = [
     <path :d="`M${VH.cx} ${CY + 36} V ${VH.cy - VH.r * H - 4}`" class="kt-eco__wire" :marker-end="`url(#${id('head')})`" />
 
     <polygon :points="hex(VH.r, VH.cx, VH.cy)" class="kt-eco__hex" />
-    <text :x="VH.cx" :y="VH.cy - 47" text-anchor="middle" class="kt-eco__label">application</text>
+    <text :x="VH.cx" :y="VH.cy - 41" text-anchor="middle" class="kt-eco__label is-sm">application</text>
     <polygon :points="hex(VH.ri, VH.cx, VH.cy)" class="kt-eco__hex is-core" />
     <text :x="VH.cx" :y="VH.cy + 7" text-anchor="middle" class="kt-eco__name">domain</text>
+
+    <!-- the vault view: a layered Angular app, driving the hexagon over HTTP -->
+    <path :d="`M${VH.cx} ${VW.y - 2} V ${VH.cy + VH.r * H + 4}`" class="kt-eco__wire" :marker-end="`url(#${id('head')})`" />
+    <text :x="VH.cx + 10" :y="VW.y - 4" class="kt-eco__http">HTTP</text>
+    <rect :x="V.x" :y="VW.y" :width="V.w" :height="VW.h" rx="14" class="kt-eco__box is-vault" />
+    <image href="/images/logos/angular.png" :x="V.x + 14" :y="VW.y + 10" width="28" height="28" preserveAspectRatio="xMidYMid meet" />
+    <text :x="V.x + 52" :y="VW.y + 31" class="kt-eco__name">vault view</text>
+    <text :x="V.x + V.w - 14" :y="VW.y + 30" text-anchor="end" class="kt-eco__layered">layered</text>
 
     <!-- any agent, the second client -->
     <rect :x="A.x" y="26" :width="A.w" height="112" rx="16" class="kt-eco__notes" />
@@ -148,8 +159,8 @@ const agents = [
 
     <!-- the notes -->
     <path :d="`M${VH.cx + VH.r + 4} ${VH.cy} H ${A.x - 4}`" class="kt-eco__wire" :marker-end="`url(#${id('head')})`" />
-    <rect :x="VH.cx + VH.r + 6" :y="VH.cy - 11" width="38" height="22" rx="11" class="kt-eco__tab" />
-    <text :x="VH.cx + VH.r + 25" :y="VH.cy + 5" text-anchor="middle" class="kt-eco__tabtext">fs</text>
+    <rect :x="VH.cx + VH.r + 4" :y="VH.cy - 11" width="50" height="22" rx="11" class="kt-eco__tab" />
+    <text :x="VH.cx + VH.r + 29" :y="VH.cy + 5" text-anchor="middle" class="kt-eco__tabtext is-sm">files</text>
     <rect :x="A.x" y="186" :width="A.w" height="128" rx="16" class="kt-eco__notes" />
     <image href="/images/logos/obsidian.webp" :x="A.x + 14" y="200" width="26" height="26" />
     <text :x="A.x + 48" y="220" class="kt-eco__name">Obsidian</text>
@@ -186,9 +197,13 @@ const agents = [
 
 .kt-eco__name { font-size: 21px; font-weight: 800; fill: var(--kt-heading); }
 .kt-eco__label { font: 700 15px var(--font-family-mono); fill: var(--kt-fg); }
+.kt-eco__label.is-sm { font-size: 13px; }
+.kt-eco__http { font: 800 11px var(--font-family-mono); fill: var(--kt-cool); }
+.kt-eco__layered { font: 700 13px var(--font-family-mono); fill: var(--kt-cool); }
 .kt-eco__tab { fill: var(--kt-c-primary); }
 .kt-eco__tabicon { color: var(--kt-heading); }
 .kt-eco__tabtext { font: 800 13px var(--font-family-mono); fill: var(--kt-heading); letter-spacing: 0.06em; text-transform: uppercase; }
+.kt-eco__tabtext.is-sm { font-size: 11px; letter-spacing: 0.04em; }
 .kt-eco__pre { font: 600 14px var(--font-family-mono); fill: var(--kt-muted); }
 
 .kt-eco__notes { fill: var(--kt-card); stroke: var(--kt-line-strong); stroke-width: 2.5; }

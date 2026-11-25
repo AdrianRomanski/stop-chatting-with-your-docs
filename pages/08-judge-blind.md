@@ -44,6 +44,30 @@ On the slide: the challenge, my answer and Argon's hand-waving claim are verbati
 status: in-progress
 ---
 
+# The loop inside <span class="hot">Retrieve</span>
+
+<div class="kt-center" style="margin-top: 14px">
+  <RetrieveLoop />
+</div>
+
+<!--
+⏱ 0:35 · script: [STEPS RetrieveLoop] The loop inside *Retrieve* | recap of step 4, right after the judge slides, before the Four steps checkpoint: spar (Gemma 4B asks, Gemma 12B checks, offline, one of four styles) → fail: study session → spar again; pass: concept, question and answer to Argon, no notes → gaps: study session → spar again ⏱ 35s
+
+(spar) So that's the whole of step four, Retrieve, as one loop. Everything you just saw. It starts with sparring: the coach questions me, offline, with Gemma 4B, and Gemma 12B, also offline, checks my answer. (the styles) And I pick how: one of four training styles. Feynman, socratic, cornell, devil.
+
+(fail) If I fail, I ask for a study session. (spar again) And then I spar again.
+
+(pass) If I pass, three things go to the judge: the concept, the question, and my answer. (notes struck) Not the notes. Argon judges without them.
+
+(the judge) Argon, online, looks for the gaps in my answer. (gaps) If there are any, I'm back in a study session. And after it, I spar again.
+
+(next) That's Retrieve. Back to the stairs.
+-->
+
+---
+status: in-progress
+---
+
 # Four steps up the <span class="hot">climb</span>
 
 <div class="kt-center" style="margin-top: 0px">
@@ -53,11 +77,11 @@ status: in-progress
 <!--
 ⏱ 0:20 · script: [CHECKPOINT ClimbCheckpoint "the climb so far"] Four steps up the *climb* | the stairs to Retrieve, Elaborate next; the books under the stretch climbed ⏱ 20s
 
-(the stairs, I hop up) Back to the stairs. Read, the bridge, Group, Generate, and now Retrieve.
+(the stairs, I hop up) Read, the bridge, Group, Generate, and now Retrieve.
 
 Sparred offline with Gemma, judged blind by Argon. Failed once, studied the gap, passed. From memory, note closed.
 
-(next) Four steps. Next one looks the other way: Elaborate.
+(next) Four steps. The next one looks the other way: Elaborate.
 -->
 
 ---
@@ -80,7 +104,7 @@ Retrieve asks: is it in my head? Step five looks the other way. Elaborate asks: 
 
 (2, connect) The note is in the Feynman style, so: what everyday thing is it like? No jargon. (my answer) Like reducing a sauce: you simmer it down until only the flavor is left. The way an Executive summary keeps just the one decision that matters. (✓ linked) A real link: connect takes a link to anything: a note, a project, an area. A nice metaphor that links to nothing is still an island. This is the only question the sparring style changes.
 
-(3, apply) Where would you use it this month? In my project, Stop Chatting with Your Docs: five books of notes become this workshop, without re-reading twelve hundred pages the night before DevFest. (✓ 1.Projects) Apply only counts with a project: accepted.
+(3, apply) Where would you use it this month? In my project, Stop Chatting with Your Docs: five books of notes become this talk, without re-reading twelve hundred pages the night before WAWTech. (✓ 1.Projects) Apply only counts with a project: accepted.
 
 (the foot) No model checks these: plain TypeScript does. Nothing is graded, no review gets scheduled. The answers go into the note, under My elaborations. Step five: done.
 -->
@@ -232,24 +256,22 @@ status: in-progress
 
 
 <!--
-⏱ 0:40 · script: [FILES "hexagonal architecture"] Ports and *adapters* | the hexagon: domain inside application, cli driving from the left, four adapters plugging into ports on the right; under it "Architecture is protected by Nx enforce module boundaries", with the Nx logo ⏱ 40s
+⏱ 0:40 · script: [FILES "hexagonal architecture"] Ports and *adapters* | the hexagon: domain inside application, cli driving from the left, four adapters plugging into ports on the right ⏱ 40s
 
 (Greg, top right) Hexagonal, enforced by Nx. And I didn't invent this: I stole it from Greg Radzio, from his talk "Hexagonal Architecture in Angular" at NG Poland. If it works, credit him. If it breaks, that's mine. (the QR, bottom left) His talk is on YouTube: scan it, it's where this hexagon comes from.
 
-(the hexagon) In the middle, the application: one use case per command. Read, synthesize, group, generate, spar, judge, study, elaborate, teach, and climb, which shows where each idea stands. Inside it, the domain: the rules of learning, including the four coaching styles, feynman, socratic, cornell and devil, the ones you've just seen. It imports nothing, not even Node.
+(the hexagon) In the middle, the application: one use case for each thing I can do. Read, synthesize, group, generate, spar, judge, study, elaborate, teach, and climb, which shows where each idea stands. Inside it, the domain: the rules of learning, including the four coaching styles, feynman, socratic, cornell and devil, the ones you've just seen. It imports nothing, not even Node.
 
 (the cli) On the left, the driving side: the terminal and the cli, the composition root, the only place a port meets its adapter.
 
 (the adapters) On the right, the driven side. The core defines the ports, and each piece of technology plugs in: the vault over MCP, through coach-vault, my own vault server, Gemma on Ollama, which plays seven parts now, the sparring partner, the synthesis partner, the student I teach and four more, Argon as the judge, and local state for the queue and the clock. Swapping Gemma for another model is one new adapter.
-
-(the red arrow, the Nx line) Every arrow points in, and Nx enforces the boundaries: if one points out, the module-boundaries rule fails the build.
 -->
 
 ---
 status: in-progress
 ---
 
-# The vault, the same <span class="hot">hexagon</span>
+# Also called <span class="hot">Onion Architecture</span>
 
 <div class="kt-center" style="margin-top: 4px">
   <div style="width: 800px">
@@ -258,50 +280,76 @@ status: in-progress
 </div>
 
 <!--
-⏱ 0:35 · script: [FILES VaultLayers "the vault's hexagon"] The vault, the same *hexagon* | static, the twin of CoachLayers: application (filing · climb · planning) with the domain inside, the four PARA buckets; driving side coach-vault (38 MCP tools) and adapter-view (graph · climb board, Angular logo); driven side adapter-fs (NoteStore, Obsidian), adapter-markdown (FrontmatterParser, gray-matter), adapter-search (SearchRanker, FlexSearch), adapter-pdf (PdfReader, pdf.js); under it "No npm package, no Node in the domain or the application" ⏱ 35s
-Status: new 2026-11-25 (ADR-AIC-0052, 2026-11-20). Real: the projects, ports and adapters from ai-coach ARCHITECTURE.md, the 38 tools.
+⏱ 0:35 · script: [FILES VaultLayers "the vault's hexagon"] Also called *Onion Architecture* | static, the twin of CoachLayers: application with the domain inside, the four PARA buckets; driving side coach-vault (38 MCP tools) and adapter-view (HTTP · JSON, globe icon); driven side adapter-file-system (NoteStore, Obsidian), adapter-markdown (FrontmatterParser, gray-matter), adapter-search (SearchRanker, FlexSearch), adapter-pdf (PdfReader, pdf.js) ⏱ 35s
+Status: new 2026-11-25 (ADR-AIC-0052, 2026-11-20); adapter-view redrawn as the HTTP server after ADR-AIC-0059. Real: the projects, ports and adapters from ai-coach ARCHITECTURE.md, the 38 tools.
 
-(the hexagon) The coach's notes live in a vault, and the vault got the same treatment. Same drawing: application outside, domain inside. (PARA) The domain holds the rules of the vault: the four PARA buckets you saw, projects, areas, resources, archive, the links, the sessions, the plans.
+(the hexagon) The coach's notes live in a vault, and the vault got the same treatment. Same drawing: application outside, domain inside. (the title) You'll also hear it called onion architecture: the domain in the middle, rings around it, every dependency pointing in. (PARA) The domain holds the rules of the vault: the four PARA buckets you saw, projects, areas, resources, archive, the links, the sessions, the plans.
 
-(driving side) Who drives it: coach-vault, the MCP server, thirty-eight tools, and the composition root. And the graph view in the browser, with the climb board, drawn in Angular with ng-diagram.
+(driving side) Who drives it: coach-vault, the MCP server, thirty-eight tools, and the composition root. And adapter-view, a small HTTP server on loopback that hands out JSON. Who asks for it, next slide.
 
 (driven side) And what it drives, one adapter per outside dependency: the file system, which is my Obsidian vault, gray-matter for the frontmatter, FlexSearch for search, pdf.js for the books.
 
-(the line) Same rule as the coach: no npm package, no Node, in the domain or the application. Until this month, this was one library of twelve thousand lines, and sixteen of its files touched the disk directly.
+(before) Until this month, this was one library of twelve thousand lines, and sixteen of its files touched the disk directly.
 -->
 
 ---
 status: in-progress
 ---
 
-<h1 class="kt-cv-title" style="left: 159px"><span class="hot">Coach</span></h1>
-<h1 class="kt-cv-title" style="left: 593px"><span class="hot">Vault</span></h1>
+# Every Onion has <span class="hot">Layers</span>
 
-<style>
-.kt-cv-title { position: absolute; top: 0; margin: 0 !important; transform: translateX(-50%); white-space: nowrap; }
-</style>
-
-<div style="position: absolute; left: -52px; top: 53px; width: 920px">
-  <VaultBoundary />
+<div class="kt-center" style="margin-top: 4px">
+  <div style="width: 924px; flex: none">
+    <ViewLayers />
+  </div>
 </div>
 
 <!--
-⏱ 0:40 · script: [ARCH VaultBoundary "coach and vault"] *Coach* over the coach side, *Vault* over the vault side (no headline) | static, no motion, names and logos only: the coach's hexagon, Gemma (Ollama) and Argon (cloud) under it; the wall in the middle guarded by Gandalf with the Nx logo, one gate, MCP; Gandalf's comic bubble: YOU SHALL NOT PASS!; the vault: coach-vault over the vault's own hexagon (application, domain), an fs tab on the wire to Obsidian; Skills with five agent logos (Antigravity, Claude, Codex, Cursor, Kiro) and Obsidian on the right; a credit pill with Kirill's photo: vault engine by Kirill ⏱ 40s
-Status: reworked 2026-11-16 (ADR-AIC-0048), the vault side redrawn as a hexagon 2026-11-25 (ADR-AIC-0051, ADR-AIC-0052). Real: the Nx rule (scope:coach depends only on scope:coach and scope:shared, scope:vault only on scope:vault and scope:shared), the 38 tools, the import from kb-template.
+⏱ 0:45 · script: [FILES ViewLayers "the view's layers"] Every Onion has *Layers* | static: left, the Angular app top to bottom, names only: vault-view (Angular logo); feat-graph, feat-plans, feat-climb; ui and data-access; util, every arrow down; beside each row (UI on the left, the rest on the right) the layer · its role and one line: APP · shell, thin: wires the features; FEATURE · smart, connects ui to data-access; UI · presentational, no state, no API; DATA-ACCESS · state & API, HTTP and signal stores; UTIL · shared, pure functions; under it, centred under util, "Only import layers below, checked by [Nx]" ⏱ 45s
+Status: reworked 2026-11-25 (ADR-AIC-0059, draft): the hexagonal side removed; role, contents and rule per layer. Real: the projects and tags of scope:vault-view, the layer rules in eslint.config.mjs, what each layer imports (observed at 18c3b90: ui imports no store and no HttpClient, data-access holds the signal() stores, HttpClient and DTOs, util imports no other layer and no Angular), the ~7,400 lines of vanilla JS it replaced.
 
-(the whole picture) Zoom out from the hexagon: the coach and the vault. Until last weekend, the vault server lived in a second repo, kb-template. Now it all lives with the coach.
+(the app) Who asks the vault for that JSON: the vault view, the page in my browser. Until this month it was seven thousand four hundred lines of plain HTML and JavaScript. Now it's one Angular app. And every onion has layers: a frontend gets them stacked, top to bottom.
 
-(the coach) On the left, the coach's hexagon. (the models) Under it, the two models: Gemma, local, on Ollama, and Argon, the judge, in the cloud.
+(app) On top, the app: the shell. Routing, config, bootstrap. It stays thin and hands the work to the features.
 
-(the vault) On the right, the vault: coach-vault, my MCP vault server, thirty-eight tools, and every write is a preview first. Under it, the vault's own hexagon, the one you just saw. (Kirill) The vault engine started as Kirill's work, from my team. Thanks, Kirill.
+(feature) Then the smart layer: one feature per page, the graph, the plans, the climb. Smart components and routed pages. A feature connects the ui to data-access, and it never imports another feature.
 
-(the gate) Between them, one way through: MCP. (Obsidian) Only the vault touches my notes, through one adapter: the file system.
+(ui) Under them, ui: presentational. Dumb components, driven by inputs and outputs. No API calls, no state.
 
-(Skills) And the server isn't only the coach's. Any agent plans my weeks through it: Antigravity, Claude Code, Codex, Cursor, Kiro. The skills are plain markdown, the server is plain MCP.
+(data-access) Next to it, data-access: state and API. The HTTP services and the signal stores. No UI at all: it hands the features clean data and actions.
 
-(Gandalf) So two hexagons, two folders apart. Can the coach's domain just import the vault's? You shall not pass. That's Nx: scope coach depends only on scope coach, scope vault only on scope vault. Same repo, still a wall.
+(util) And at the bottom, util: shared. Pure functions and types, and it depends on no other layer.
+
+(Nx) The rule is one sentence: only import the layers below you. And Nx checks it.
 -->
 
+---
+status: in-progress
+align: center
+---
+
+<div class="kt-center">
+  <div style="width: 964px; flex: none">
+    <WholeArchitecture />
+  </div>
+</div>
+
+<!--
+⏱ 0:40 · script: [ARCH WholeArchitecture "the whole architecture"] (no headline, the graph takes the whole slide) | static, one row: cli → the coach's hexagon → vault-mcp, the wall (Nx pill, "no imports across domains") with one gate, MCP, coach-vault → the vault's hexagon ← adapter-view, a second wall (Nx pill, "no imports across domains") with one gate, HTTP, ← the vault view's layers, drawn as on ViewLayers, names only (vault-view with the Angular logo; feat-graph, feat-plans, feat-climb; data-access, ui; util; every arrow down); over coach-vault, Skills with five agent logos, also over MCP; under the coach Gemma (Gemma and Ollama logos), Argon (Gemini and Google Cloud logos), local-state, under the vault file-system, markdown, search, pdf; violet ADAPTER tabs on vault-mcp and adapter-view, an ADAPTERS tab on the outline around each row of driven adapters; column labels coach · hexagonal, vault · hexagonal, vault view · layered; Nx badges "core never imports adapters" over each hexagon and "only import layers below" under the vault view, dotted guard lines; "Domains, hexagons, layers: every boundary checked by [Nx]" ⏱ 40s
+Status: new 2026-11-25 (ai-coach @ 18c3b90; ADR-AIC-0048, 0051, 0052, 0059). Pays off CoachLayers, VaultLayers and ViewLayers; first time the walls, Skills and the models are shown together.
+
+(the row) All of it, on one line. (the coach) On the left, the coach: the cli drives its hexagon. (adapters) Everything in violet is an adapter: the vault client, and under the hexagon the two models, Gemma on Ollama and Argon in Google's cloud, and the local state.
+
+(the wall) Then the wall, and the one gate through it: MCP.
+
+(the vault) In the middle, the vault: a second hexagon, driven by the MCP server. Its adapters: the file system, my Obsidian notes, the frontmatter, search and the PDFs. And adapter-view, the door for the browser.
+
+(Skills) And the coach isn't the vault's only client. Above it, the skills: any agent, Claude Code, Codex, Cursor, plans my weeks through the same server, over the same MCP.
+
+(the view) And on the right, the one that isn't a hexagon: the vault view, the same layers you just saw, app, features, data-access and ui, util, talking to the vault over HTTP. (the second wall) And a second wall: the view can't import a single vault type either. It owns its DTOs, and HTTP is its only way through.
+
+(Nx, the walls) And Nx checks all of it, on three levels. Between the domains: no imports across, only the gates. (Nx, the hexagons) Inside each hexagon: the core never imports an adapter, not even an npm package. (Nx, the layers) And in the view: you only import the layers below you, and a feature never imports another feature. Break any of them, and the lint fails the build.
+-->
 
 ---
 status: in-progress

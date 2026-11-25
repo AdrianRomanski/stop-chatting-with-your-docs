@@ -1,4 +1,4 @@
-/* This workshop's own styles; the kit's live in theme/. */
+/* This talk's own styles; the kit's live in theme/. */
 
 /* the C · O · D · E slides: the step in the kicker, big and bright */
 .kt-code-step .kt-kicker {
@@ -16,3 +16,7 @@
   letter-spacing: 0.06em;
   color: var(--kt-subtle);
 }
+
+/* the event logo in the frame: WAWTech's wordmark is 9:1, so at the frame's 32px it would run 290px
+   into the slide; 18px keeps it a corner mark */
+.kt-frame__event { height: 18px !important; bottom: 26px !important; }

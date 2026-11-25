@@ -9,7 +9,7 @@ import { useTimeline } from '../theme/composables/useTimeline'
  * 2. PUSH BASED ARCHITECTURE: you read the same five notes and distill them with Tiago Forte's
  *    Progressive Summarization (as on SecondBrain): layer 1, collect the notes (they fly in); layer 2, bold the key lines; layer 3, highlight
  *    the best of the bold; you send what you distilled to the mind coach; it pushes back, "Why is that the key idea?"; you answer: you're in color: under load
- * Sets up AccessRevoked (pull-based, at PushBased?) and #push (the shapes reused in #arch).
+ * Sets up #push (the shapes reused in #arch).
  * No props.
  */
 const { at } = useTimeline(12)

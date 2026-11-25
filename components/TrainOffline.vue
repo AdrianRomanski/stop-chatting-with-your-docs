@@ -3,7 +3,7 @@ import { computed, useId } from 'vue'
 import { useTimeline } from '../theme/composables/useTimeline'
 
 /**
- * The workshop's origin story, plays once, one short thought cloud over the person:
+ * The talk's origin story, plays once, one short thought cloud over the person:
  * 1. on the train, the book snaps shut into its real cover (Building a Second Brain): finished
  * 2. the laptop opens on the PKP Intercity Wi-Fi: "connecting…", then PKP Intercity "no internet", which stays
  *    on the screen to the end; the person: "I'm bored…"
@@ -15,7 +15,7 @@ import { useTimeline } from '../theme/composables/useTimeline'
  *    and body fill with Matrix code rain (MATRIX letters, ones and zeros, falling for as long as the slide is up). The next slide
  *    (NeoGrind) tells the Matrix scene
  * Sets up the structure (PARA) and the plan (CODE) of "build the brain"; the bulb leads into the Matrix
- * storyboard (NeoGrind), the next slide, and pays off on "Airplane mode, on". No props.
+ * storyboard (NeoGrind), the next two slides, and pays off on "Airplane mode, on". No props.
  */
 const { at } = useTimeline(11)
 const poles = [0, 1, 2]

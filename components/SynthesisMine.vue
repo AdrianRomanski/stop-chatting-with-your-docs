@@ -16,19 +16,18 @@ import { useTimeline } from '../theme/composables/useTimeline'
  * Right, the payoff, the next group meeting, animated from the moment the slide shows: I draw it on the
  * whiteboard, the team, in color, asks
  * for it one at a time; Julia, the creator, last; CLAP CLAP.
- * The layer names are the ones I draw in JuliaStory. Sets up AccessRevoked ("Pull-based? At
- * PushBased?"). No props.
+ * The layer names are the ones I draw in JuliaStory. No props.
  */
 const uid = useId()
 const id = (name: string) => `kt-smine-${name}-${uid}`
 
 // ---- left top: procrastination
-const AI = { x: 180, y: 100 }
+const AI = { x: 120, y: 100 }
 const jitter = [0, 4, -3, 3, -4, 2, -2, 4]
 const topPile = jitter.map((dx, i) => {
-  const x = 26 + dx
-  const y = 124 - i * 7
-  return { x, y, on: 1.6 + (7 - i) * 0.15, dx: AI.x - (x + 30), dy: AI.y - y }
+  const x = -64 + dx
+  const y = 126 - i * 7
+  return { x, y, on: 1.6 + (7 - i) * 0.15, dx: AI.x - (x + 35), dy: AI.y - y }
 })
 const BUSY_AT = 2.9
 const SUMMARY_AT = 4.2
@@ -87,7 +86,7 @@ const talking = (who: number) => questions.some(q => q.who === who && at(ASKS_AT
 </script>
 
 <template>
-  <svg class="kt-smine" viewBox="0 0 880 380" role="img"
+  <svg class="kt-smine" viewBox="-90 0 970 380" role="img"
     aria-label="Pull-based architecture, the AI at the wheel: the 200 pages of the design system architecture go into the AI, out comes summary.md, handed to me while I stay idle; it goes dull: the fluency illusion. Push-based architecture, me at the wheel: I synthesize the concepts into my own diagram, layer on layer, tokens, primitives, components, patterns, and the AI pushes back: why this way? I answer, and the question becomes a tick: mastering concepts. Then the next group meeting: I draw it on the whiteboard, and the team asks: wow, so that's how it works; can you teach us this; can you share guidelines; and Julia, the creator: will you write our guidelines?">
     <defs>
       <marker :id="id('head')" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -105,101 +104,104 @@ const talking = (who: number) => questions.some(q => q.who === who && at(ASKS_AT
       <clipPath :id="id('face')" clipPathUnits="objectBoundingBox"><circle cx="0.5" cy="0.5" r="0.5" /></clipPath>
     </defs>
 
-    <!-- ============ left top: the pull-based architecture, the AI at the wheel ============ -->
+    <!-- ============ left: both architectures, enlarged into the slide's left margin (x -80…430) ============ -->
+    <g class="kt-smine__left">
+    <!-- left top: the pull-based architecture, the AI at the wheel -->
     <g class="kt-smine__part" :class="{ 'is-on': still(0.2) }">
-      <rect x="10" y="8" width="420" height="172" rx="16" class="kt-smine__panel is-trap" />
-      <text x="28" y="32" class="kt-smine__tag">✕ pull-based architecture</text>
+      <rect x="-80" y="8" width="510" height="172" rx="16" class="kt-smine__panel is-trap" />
+      <text x="-62" y="35" class="kt-smine__tag">✕ pull-based architecture</text>
     </g>
     <!-- the ~200 pages, before the arrow into the AI (static: the left half doesn't move) -->
     <g class="kt-smine__part is-on">
-      <rect v-for="(p, i) in topPile" :key="`f${i}`" class="kt-smine__sheet" :x="p.x" :y="p.y" width="60" height="6" rx="2" />
-      <text x="56" y="152" text-anchor="middle" class="kt-smine__small">~200 pages</text>
+      <rect v-for="(p, i) in topPile" :key="`f${i}`" class="kt-smine__sheet" :x="p.x" :y="p.y" width="70" height="6" rx="2" />
+      <text x="-29" y="158" text-anchor="middle" class="kt-smine__small">~200 pages</text>
     </g>
-    <path d="M96 100 H 132" class="kt-smine__part kt-smine__wire" :class="{ 'is-on': still(1.4) }" :marker-end="`url(#${id('head')})`" />
+    <path d="M14 100 H 62" class="kt-smine__part kt-smine__wire" :class="{ 'is-on': still(1.4) }" :marker-end="`url(#${id('head')})`" />
 
     <g class="kt-smine__part" :class="{ 'is-on': still(0.6) }">
-      <rect :x="AI.x - 40" :y="AI.y - 28" width="80" height="56" rx="14" class="kt-smine__ai" :class="{ 'is-busy': busy }" />
-      <g :transform="`translate(${AI.x - 18} ${AI.y})`">
+      <rect :x="AI.x - 48" :y="AI.y - 31" width="96" height="62" rx="15" class="kt-smine__ai" :class="{ 'is-busy': busy }" />
+      <g :transform="`translate(${AI.x - 22} ${AI.y}) scale(1.2)`">
         <path d="M0 -9 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z" class="kt-smine__spark" :class="{ 'is-busy': busy }" />
       </g>
-      <text :x="AI.x + 12" :y="AI.y + 8" text-anchor="middle" class="kt-smine__ainame">AI</text>
+      <text :x="AI.x + 14" :y="AI.y + 9" text-anchor="middle" class="kt-smine__ainame">AI</text>
     </g>
-    <path d="M224 100 H 250" class="kt-smine__part kt-smine__wire" :class="{ 'is-on': still(SUMMARY_AT) }" :marker-end="`url(#${id('head')})`" />
+    <path d="M176 100 H 216" class="kt-smine__part kt-smine__wire" :class="{ 'is-on': still(SUMMARY_AT) }" :marker-end="`url(#${id('head')})`" />
 
     <g class="kt-smine__pop" :class="{ 'is-on': still(SUMMARY_AT) }">
       <g class="kt-smine__gem" :class="{ 'is-dull': still(DULL_AT) }">
-        <rect x="256" y="74" width="40" height="52" rx="5" class="kt-smine__doc" />
-        <path d="M264 86 h24 M264 97 h18 M264 108 h22 M264 118 h14" class="kt-smine__hl" />
+        <rect x="226" y="70" width="48" height="60" rx="6" class="kt-smine__doc" />
+        <path d="M235 84 h30 M235 96 h22 M235 108 h27 M235 119 h17" class="kt-smine__hl" />
       </g>
     </g>
-    <text x="276" y="152" text-anchor="middle" class="kt-smine__part kt-smine__small" :class="{ 'is-on': still(SUMMARY_AT) }">summary.md</text>
-    <path d="M304 100 H 334" class="kt-smine__part kt-smine__wire" :class="{ 'is-on': still(IDLE_AT) }" :marker-end="`url(#${id('head')})`" />
+    <text x="250" y="158" text-anchor="middle" class="kt-smine__part kt-smine__small" :class="{ 'is-on': still(SUMMARY_AT) }">summary.md</text>
+    <path d="M284 100 H 330" class="kt-smine__part kt-smine__wire" :class="{ 'is-on': still(IDLE_AT) }" :marker-end="`url(#${id('head')})`" />
 
     <g class="kt-smine__part" :class="{ 'is-on': still(IDLE_AT) }">
-      <circle cx="372" cy="100" r="26" class="kt-smine__ring" />
-      <image href="/images/speaker.webp" x="348" y="76" width="48" height="48" :clip-path="`url(#${id('face')})`"
+      <circle cx="372" cy="100" r="31" class="kt-smine__ring" />
+      <image href="/images/speaker.webp" x="343" y="71" width="58" height="58" :clip-path="`url(#${id('face')})`"
         preserveAspectRatio="xMidYMid slice" class="kt-smine__me is-idle" />
-      <text x="372" y="152" text-anchor="middle" class="kt-smine__idle">idle</text>
+      <text x="372" y="158" text-anchor="middle" class="kt-smine__idle">idle</text>
     </g>
 
     <!-- the outcome, in the header row, opposite the name -->
     <g class="kt-smine__verdict" :class="{ 'is-on': still(STAMP_AT) }">
-      <rect x="270" y="17" width="146" height="22" rx="11" class="kt-smine__verdictbox is-bad" />
-      <text x="343" y="32" text-anchor="middle" class="kt-smine__verdicttext is-bad">fluency illusion</text>
+      <rect x="240" y="16" width="176" height="27" rx="13.5" class="kt-smine__verdictbox is-bad" />
+      <text x="328" y="35" text-anchor="middle" class="kt-smine__verdicttext is-bad">fluency illusion</text>
     </g>
 
-    <!-- ============ left bottom: the push-based architecture, me at the wheel ============ -->
+    <!-- left bottom: the push-based architecture, me at the wheel -->
     <g class="kt-smine__part" :class="{ 'is-on': still(MINE_AT) }">
-      <rect x="10" y="194" width="420" height="178" rx="16" class="kt-smine__panel is-mine" />
-      <text x="28" y="218" class="kt-smine__tag is-good">✓ push-based architecture</text>
+      <rect x="-80" y="194" width="510" height="178" rx="16" class="kt-smine__panel is-mine" />
+      <text x="-62" y="221" class="kt-smine__tag is-good">✓ push-based architecture</text>
     </g>
     <g class="kt-smine__part" :class="{ 'is-on': still(MINE_AT + 0.4) }">
-      <rect v-for="(dx, i) in jitter" :key="`s${i}`" :x="26 + dx" :y="300 - i * 7" width="60" height="6" rx="2" class="kt-smine__sheet" />
-      <text x="56" y="320" text-anchor="middle" class="kt-smine__small">~200 pages</text>
+      <rect v-for="(dx, i) in jitter" :key="`s${i}`" :x="-64 + dx" :y="304 - i * 7" width="70" height="6" rx="2" class="kt-smine__sheet" />
+      <text x="-29" y="330" text-anchor="middle" class="kt-smine__small">~200 pages</text>
     </g>
     <g class="kt-smine__part" :class="{ 'is-on': still(MINE_AT + 0.8) }">
-      <circle cx="122" cy="290" r="24" class="kt-smine__ring is-on" />
-      <image href="/images/speaker.webp" x="100" y="268" width="44" height="44" :clip-path="`url(#${id('face')})`"
+      <circle cx="48" cy="290" r="28" class="kt-smine__ring is-on" />
+      <image href="/images/speaker.webp" x="22" y="264" width="52" height="52" :clip-path="`url(#${id('face')})`"
         preserveAspectRatio="xMidYMid slice" class="kt-smine__me" />
-      <text x="122" y="344" text-anchor="middle" class="kt-smine__busy">synthesizing</text>
+      <text x="48" y="354" text-anchor="middle" class="kt-smine__busy">synthesizing</text>
     </g>
 
     <!-- my diagram, bottom-up -->
-    <rect x="166" y="232" width="146" height="132" rx="8" class="kt-smine__part kt-smine__board" :class="{ 'is-on': still(MINE_AT + 1.1) }" />
+    <rect x="104" y="234" width="172" height="130" rx="8" class="kt-smine__part kt-smine__board" :class="{ 'is-on': still(MINE_AT + 1.1) }" />
     <g v-for="l in layers" :key="`d${l.name}`">
-      <rect x="176" :y="l.y" width="104" height="22" rx="4" pathLength="1" class="kt-smine__layer" :class="{ 'is-on': still(l.on) }" />
-      <text x="228" :y="l.y + 15" text-anchor="middle" class="kt-smine__part kt-smine__layername" :class="{ 'is-on': still(l.on + 0.4) }">{{ l.name }}</text>
+      <rect x="114" :y="l.y" width="128" height="22" rx="4" pathLength="1" class="kt-smine__layer" :class="{ 'is-on': still(l.on) }" />
+      <text x="178" :y="l.y + 16" text-anchor="middle" class="kt-smine__part kt-smine__layername" :class="{ 'is-on': still(l.on + 0.4) }">{{ l.name }}</text>
     </g>
-    <path d="M296 352 V 246" pathLength="1" class="kt-smine__builds" :class="{ 'is-on': still(ARROW_AT) }" :marker-end="`url(#${id('ink')})`" />
+    <path d="M260 352 V 246" pathLength="1" class="kt-smine__builds" :class="{ 'is-on': still(ARROW_AT) }" :marker-end="`url(#${id('ink')})`" />
 
     <!-- the AI pushes back: its question lands on my diagram; I answer, the "?" becomes a tick -->
-    <g class="kt-smine__pop" :class="{ 'is-on': still(ASK_AT + 0.7) && !still(ANSWER_AT + 0.4) }" transform="translate(296 298)">
-      <circle r="10" class="kt-smine__q" />
+    <g class="kt-smine__pop" :class="{ 'is-on': still(ASK_AT + 0.7) && !still(ANSWER_AT + 0.4) }" transform="translate(260 298)">
+      <circle r="11" class="kt-smine__q" />
       <text y="5" text-anchor="middle" class="kt-smine__qtext">?</text>
     </g>
-    <g class="kt-smine__pop" :class="{ 'is-on': still(ANSWER_AT + 0.4) }" transform="translate(296 298)">
-      <circle r="10" class="kt-smine__fixed" />
+    <g class="kt-smine__pop" :class="{ 'is-on': still(ANSWER_AT + 0.4) }" transform="translate(260 298)">
+      <circle r="11" class="kt-smine__fixed" />
       <path d="M-5 0 l3.5 4 l6.5 -8" class="kt-smine__fixedmark" />
     </g>
     <g class="kt-smine__part" :class="{ 'is-on': still(ASK_AT + 0.3) }">
-      <rect x="320" y="234" width="104" height="26" rx="13" class="kt-smine__bubble is-push" />
-      <text x="372" y="252" text-anchor="middle" class="kt-smine__prompt">why this way?</text>
+      <rect x="290" y="234" width="126" height="29" rx="14.5" class="kt-smine__bubble is-push" />
+      <text x="353" y="254" text-anchor="middle" class="kt-smine__prompt">why this way?</text>
     </g>
-    <path d="M336 290 H 312" class="kt-smine__part kt-smine__wire is-push" :class="{ 'is-on': still(ASK_AT + 0.4) }" :marker-end="`url(#${id('push')})`" />
+    <path d="M312 290 H 276" class="kt-smine__part kt-smine__wire is-push" :class="{ 'is-on': still(ASK_AT + 0.4) }" :marker-end="`url(#${id('push')})`" />
     <g class="kt-smine__part" :class="{ 'is-on': still(ASK_AT) }">
-      <rect x="336" y="272" width="72" height="40" rx="12" class="kt-smine__ai" :class="{ 'is-busy': asking }" />
-      <g transform="translate(356 292)">
+      <rect x="314" y="272" width="88" height="46" rx="13" class="kt-smine__ai" :class="{ 'is-busy': asking }" />
+      <g transform="translate(338 295) scale(1.15)">
         <path d="M0 -8 l2.5 5.5 5.5 2.5 -5.5 2.5 -2.5 5.5 -2.5 -5.5 -5.5 -2.5 5.5 -2.5z" class="kt-smine__spark" :class="{ 'is-busy': asking }" />
       </g>
-      <text x="384" y="299" text-anchor="middle" class="kt-smine__ainame is-small">AI</text>
+      <text x="372" y="302" text-anchor="middle" class="kt-smine__ainame is-small">AI</text>
     </g>
     <!-- my answer goes back -->
-    <path d="M312 306 H 334" class="kt-smine__part kt-smine__wire is-back" :class="{ 'is-on': still(ANSWER_AT) }" :marker-end="`url(#${id('back')})`" />
+    <path d="M276 306 H 310" class="kt-smine__part kt-smine__wire is-back" :class="{ 'is-on': still(ANSWER_AT) }" :marker-end="`url(#${id('back')})`" />
 
     <!-- the outcome, in the header row, opposite the name -->
     <g class="kt-smine__verdict" :class="{ 'is-on': still(DONE_AT) }">
-      <rect x="262" y="203" width="154" height="22" rx="11" class="kt-smine__verdictbox is-good" />
-      <text x="339" y="218" text-anchor="middle" class="kt-smine__verdicttext is-good">mastering concepts</text>
+      <rect x="226" y="202" width="190" height="27" rx="13.5" class="kt-smine__verdictbox is-good" />
+      <text x="321" y="221" text-anchor="middle" class="kt-smine__verdicttext is-good">mastering concepts</text>
+    </g>
     </g>
 
     <!-- ============ right: the next group meeting ============ -->
@@ -252,7 +254,7 @@ const talking = (who: number) => questions.some(q => q.who === who && at(ASKS_AT
 /* 844 wide (364 tall): with the headline that is what fits the slide */
 .kt-smine {
   display: block;
-  width: 844px;
+  width: 100%; /* the slide sets the width (930px), so the left half can reach into the margin */
   height: auto;
   font-family: var(--font-family-sans);
 }
@@ -298,6 +300,16 @@ const talking = (who: number) => questions.some(q => q.who === who && at(ASKS_AT
 
 .kt-smine__tag.is-good { fill: var(--kt-good); }
 .kt-smine__small { font: 12px var(--font-family-mono); fill: var(--kt-subtle); }
+/* the two architectures on the left, enlarged into the slide's left margin: bigger text there only */
+.kt-smine__left .kt-smine__tag { font-size: 15px; }
+.kt-smine__left .kt-smine__small { font-size: 14px; }
+.kt-smine__left .kt-smine__prompt { font-size: 15px; }
+.kt-smine__left .kt-smine__ainame { font-size: 24px; }
+.kt-smine__left .kt-smine__ainame.is-small { font-size: 19px; }
+.kt-smine__left .kt-smine__idle,
+.kt-smine__left .kt-smine__busy { font-size: 14px; }
+.kt-smine__left .kt-smine__verdicttext { font-size: 14px; }
+.kt-smine__left .kt-smine__layername { font-size: 14px; }
 
 .kt-smine__doc { fill: var(--kt-card); stroke: var(--kt-line-strong); stroke-width: 1.5; }
 .kt-smine__hl { stroke: var(--kt-warn); stroke-width: 5; stroke-linecap: round; stroke-opacity: 0.8; }

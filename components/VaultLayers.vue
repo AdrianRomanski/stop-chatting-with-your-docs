@@ -5,16 +5,15 @@ import { useId } from 'vue'
  * The vault as ports and adapters, the twin of CoachLayers (ai-performance-coach ARCHITECTURE.md,
  * "The vault's ports"; ADR-AIC-0052, 2026-11-20: libs/vault/core split into domain, application
  * and one adapter per outside dependency). Same drawing as CoachLayers: a hexagon, "application"
- * (the Vault facade: filing, the climb, planning…) with the "domain" hexagon inside it, holding the
+ * (the Vault facade) with the "domain" hexagon inside it, holding the
  * four PARA buckets (projects, areas, resources, archive; domain para.ts). Driving side, two boxes
  * pointing in: coach-vault (apps/vault-server, the composition root, composeVault; its 38 MCP tools
- * are the driving adapter) and adapter-view (the loopback graph view, its climb page drawn by the
- * Angular climb board). Driven side, the four adapters, each plugging into the port it implements:
- * adapter-fs · NoteStore (the Obsidian vault on disk), adapter-markdown · FrontmatterParser
+ * are the driving adapter) and adapter-view (the loopback HTTP server: JSON for the Angular vault
+ * view, ADR-AIC-0059; the view itself is on the ViewLayers slide). Driven side, the four adapters, each plugging into the port it implements:
+ * adapter-file-system · NoteStore (the Obsidian vault on disk; the lib is libs/vault/adapter-fs), adapter-markdown · FrontmatterParser
  * (gray-matter), adapter-search · SearchRanker (FlexSearch), adapter-pdf · PdfReader (pdf.js). Not
- * drawn: Digest and randomHex, also from adapter-fs. Under it: domain and application import no npm
- * package and no Node (allowedExternalImports empty, no-restricted-imports). Static: no motion,
- * all of it shown at once. No props.
+ * drawn: Digest and randomHex, also from adapter-fs. Static: no
+ * motion, all of it shown at once. No props.
  */
 const uid = useId()
 const id = (name: string) => `kt-vlayers-${name}-${uid}`
@@ -40,19 +39,21 @@ const buckets = ['projects', 'areas', 'resources', 'archive'].map((name, i) => (
   y: 206 + Math.floor(i / 2) * 27,
 }))
 
-// driving side: the MCP server and the graph view
+// driving side: the MCP server and the HTTP server the vault view talks to
 const DW = 176
 const DH = 96
 const drivers = [
   { name: 'coach-vault', does: '38 MCP tools', logo: '/images/logos/mcp.svg', tone: 'app', cy: 128 },
-  { name: 'adapter-view', does: 'graph · climb board', logo: '/images/logos/angular.png', tone: 'local', cy: 302 },
+  { name: 'adapter-view', does: 'HTTP · JSON', logo: '', tone: 'local', cy: 302 },
 ].map(d => ({ ...d, y: d.cy - DH / 2, ex: leftX(d.cy) }))
+
+
 
 const AX = 690
 const AW = 204
 const AH = 70
 const adapters = [
-  { name: 'fs', tech: 'Obsidian vault', port: 'NoteStore', logo: '/images/logos/obsidian.webp', icon: '' },
+  { name: 'file-system', tech: 'Obsidian vault', port: 'NoteStore', logo: '/images/logos/obsidian.webp', icon: '' },
   { name: 'markdown', tech: 'gray-matter', port: 'FrontmatterParser', logo: '', icon: 'tag' },
   { name: 'search', tech: 'FlexSearch', port: 'SearchRanker', logo: '', icon: 'search' },
   { name: 'pdf', tech: 'books · pdf.js', port: 'PdfReader', logo: '', icon: 'pdf' },
@@ -64,8 +65,8 @@ const adapters = [
 </script>
 
 <template>
-  <svg class="kt-vlayers" viewBox="0 0 900 430" role="img"
-    aria-label="The vault as ports and adapters, the same hexagon as the coach: the application, the Vault facade with filing, the climb and planning, with the domain inside, holding the four PARA buckets: projects, areas, resources, archive. On the driving side coach-vault, the composition root with its 38 MCP tools, and adapter-view, the graph view with the climb board. On the driven side four adapters plug into the application's ports: adapter-fs for the NoteStore, the Obsidian vault on disk; adapter-markdown for the FrontmatterParser, gray-matter; adapter-search for the SearchRanker, FlexSearch; adapter-pdf for the PdfReader, pdf.js. Every arrow points inward. No npm package and no Node in the domain or the application.">
+  <svg class="kt-vlayers" viewBox="0 0 900 390" role="img"
+    aria-label="The vault as ports and adapters, the same hexagon as the coach: the application, the Vault facade, with the domain inside, holding the four PARA buckets: projects, areas, resources, archive. On the driving side coach-vault, the composition root with its 38 MCP tools, and adapter-view, the HTTP server for the vault view. On the driven side four adapters plug into the application's ports: adapter-file-system for the NoteStore, the Obsidian vault on disk; adapter-markdown for the FrontmatterParser, gray-matter; adapter-search for the SearchRanker, FlexSearch; adapter-pdf for the PdfReader, pdf.js. Every arrow points inward.">
     <defs>
       <marker :id="id('head')" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
         <path d="M1 1 L 9 5 L 1 9" class="kt-vlayers__head" />
@@ -78,9 +79,8 @@ const adapters = [
 
     <!-- application -->
     <polygon :points="hex(R)" class="kt-vlayers__hex" />
-    <solar-routing-2-bold-duotone :x="CX - 14" y="64" width="26" height="26" class="kt-vlayers__icon is-good" />
-    <text :x="CX" y="106" text-anchor="middle" class="kt-vlayers__name">application</text>
-    <text :x="CX" y="121" text-anchor="middle" class="kt-vlayers__does">filing · climb · planning</text>
+    <solar-routing-2-bold-duotone :x="CX - 14" y="70" width="26" height="26" class="kt-vlayers__icon is-good" />
+    <text :x="CX" y="118" text-anchor="middle" class="kt-vlayers__name">application</text>
 
     <!-- domain -->
     <polygon :points="hex(RI)" class="kt-vlayers__hex is-core" />
@@ -96,7 +96,8 @@ const adapters = [
     <!-- driving: coach-vault and the view → application -->
     <g v-for="d in drivers" :key="d.name">
       <rect x="10" :y="d.y" :width="DW" :height="DH" rx="16" class="kt-vlayers__box" :class="`is-${d.tone}`" />
-      <image :href="d.logo" :x="10 + DW / 2 - 14" :y="d.y + 10" width="28" height="28" preserveAspectRatio="xMidYMid meet" />
+      <image v-if="d.logo" :href="d.logo" :x="10 + DW / 2 - 14" :y="d.y + 10" width="28" height="28" preserveAspectRatio="xMidYMid meet" />
+      <solar-global-bold-duotone v-else :x="10 + DW / 2 - 14" :y="d.y + 10" width="28" height="28" class="kt-vlayers__icon is-cool" />
       <text :x="10 + DW / 2" :y="d.y + 62" text-anchor="middle" class="kt-vlayers__name is-sm">{{ d.name }}</text>
       <text :x="10 + DW / 2" :y="d.y + 82" text-anchor="middle" class="kt-vlayers__does">{{ d.does }}</text>
       <path :d="`M${10 + DW + 2} ${d.cy} H ${d.ex - 4}`" class="kt-vlayers__wire" :marker-end="`url(#${id('head')})`" />
@@ -118,8 +119,6 @@ const adapters = [
       <text :x="AX + 52" :y="a.cy + 17" class="kt-vlayers__tech">{{ a.tech }}</text>
     </g>
 
-    <!-- the rule both hexagons share -->
-    <text :x="CX" y="415" text-anchor="middle" class="kt-vlayers__rule">No npm package, no Node in the domain or the application</text>
   </svg>
 </template>
 
@@ -161,5 +160,4 @@ const adapters = [
 .kt-vlayers__wire { fill: none; stroke: var(--kt-line-strong); stroke-width: 2.2; stroke-dasharray: 6 5; }
 .kt-vlayers__head { fill: none; stroke: var(--kt-line-strong); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-.kt-vlayers__rule { font-size: 17px; font-weight: 700; fill: var(--kt-fg); }
 </style>

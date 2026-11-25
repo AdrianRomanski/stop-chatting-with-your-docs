@@ -7,6 +7,7 @@ import { configs } from '@slidev/client'
  * big lines about you (wrap words in <span class="hot">). Falls back to `themeConfig.speaker`
  * for name, handle, photo, roles and site, so a talk sets them once.
  * - `variant`: lines (the NG Vienna intro) | compact (photo and name centered, no lines)
+ * - slot `badge`: optional, right under the name, above the roles (e.g. an award pill)
  */
 const props = withDefaults(defineProps<{
   name?: string
@@ -37,6 +38,7 @@ const initials = computed(() => (name.value ?? '').split(' ').map((p: string) =>
         <div>
           <div class="kt-me__name">{{ name }}</div>
           <div v-if="handle" class="kt-me__handle">{{ handle }}</div>
+          <slot name="badge" />
           <div v-for="r in roles" :key="r" class="kt-me__role">{{ r }}</div>
           <div v-if="site" class="kt-me__site">{{ site }}</div>
         </div>
