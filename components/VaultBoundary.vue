@@ -9,10 +9,13 @@ import { useId } from 'vue'
  * hexagon Gemma (with the Ollama logo) and Argon (with the Google Cloud logo). vault-mcp, Gemma and
  * Argon are all adapters: the same violet box, each with an ADAPTER tab on its top edge. In the middle the wall, guarded by
  * Gandalf ("You shall not pass", the Nx logo on him: @nx/enforce-module-boundaries), with one gate,
- * MCP; a comic speech bubble from him: "YOU SHALL NOT PASS!". Right, the vault: coach-vault over the
- * vault engine over the climb board (the current Angular logo, from angular.dev's press kit). Far right, "Skills"
+ * MCP; a comic speech bubble from him: "YOU SHALL NOT PASS!". Right, the vault, hexagonal since
+ * ADR-AIC-0052 (2026-11-20): coach-vault, the MCP server and the vault's composition root, driving
+ * the vault's own hexagon (application, domain inside), the same drawing as the coach's, smaller;
+ * from it the fs adapter (a violet "fs" tab on the wire) to Obsidian. The climb board and the other
+ * vault adapters are on the VaultLayers slide, not here. Far right, "Skills"
  * and the logos of five agents that run them (Antigravity, Claude, OpenAI Codex, Cursor, Kiro) reaching the same server, and Obsidian, the notes
- * the engine reads and writes; under it a credit pill: Kirill's photo, "vault engine by Kirill". Logos: Angular from Simple Icons, Antigravity, MCP, Ollama, OpenAI, Cursor and Claude
+ * the vault reads and writes through its fs adapter; under it a credit pill: Kirill's photo, "vault engine by Kirill". Logos: Antigravity, MCP, Ollama, OpenAI, Cursor and Claude
  * from LobeHub icons, ng-diagram from ngdiagram.dev; the Gandalf still is the classic frame from
  * The Fellowship of the Ring (imgflip template), cropped. 940 × 400, drawn at ~1:1. No props.
  */
@@ -24,14 +27,16 @@ const CY = 150
 const R = 86
 const RI = 46
 const H = Math.sqrt(3) / 2
-const hex = (r: number) =>
+const hex = (r: number, cx = CX, cy = CY) =>
   [[r, 0], [r / 2, r * H], [-r / 2, r * H], [-r, 0], [-r / 2, -r * H], [r / 2, -r * H]]
-    .map(([x, y]) => `${CX + x},${CY + y}`).join(' ')
+    .map(([x, y]) => `${cx + x},${cy + y}`).join(' ')
 
 const WALL = 518
 const GATE = { top: CY - 30, bottom: CY + 30 }
 const V = { x: 540, w: 238 }
 const A = { x: 790, w: 150 }
+/** the vault's hexagon, under coach-vault (ADR-AIC-0052) */
+const VH = { cx: V.x + V.w / 2, cy: CY + 130, r: 80, ri: 42 }
 const GANDALF = { x: WALL - 60, y: -16, w: 120, h: 103 }
 const M = { w: 196, left: CX - 8 - 196, right: CX + 8 }
 const tabs = [
@@ -50,7 +55,7 @@ const agents = [
 
 <template>
   <svg class="kt-eco" viewBox="0 0 940 400" role="img"
-    aria-label="The whole ecosystem. Left, the coach: the cli, the hexagon with application and domain, and vault-mcp, an adapter; under it Gemma on Ollama and Argon in the cloud. In the middle, a wall guarded by Gandalf with the Nx logo: you shall not pass. He says: you shall not pass. The only way through is the gate, MCP. Right, the vault: coach-vault over the vault engine over the climb board, built with Angular. The skills, in Antigravity, Claude Code, Codex, Cursor or Kiro, reach the same server, and the engine reads and writes the notes in Obsidian.">
+    aria-label="The whole ecosystem. Left, the coach: the cli, the hexagon with application and domain, and vault-mcp, an adapter; under it Gemma on Ollama and Argon in the cloud. In the middle, a wall guarded by Gandalf with the Nx logo: you shall not pass. He says: you shall not pass. The only way through is the gate, MCP. Right, the vault: coach-vault drives the vault's own hexagon, application with the domain inside, the same shape as the coach's. The skills, in Antigravity, Claude Code, Codex, Cursor or Kiro, reach the same server, and the vault's fs adapter reads and writes the notes in Obsidian.">
     <defs>
       <marker :id="id('head')" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
         <path d="M1 1 L 9 5 L 1 9" class="kt-eco__head" />
@@ -121,20 +126,16 @@ const agents = [
     <rect :x="WALL - 30" :y="GANDALF.y + GANDALF.h - 16" width="60" height="30" rx="15" class="kt-eco__nxpill" />
     <image href="/images/logos/nx.svg" :x="WALL - 20" :y="GANDALF.y + GANDALF.h - 10" width="40" height="18" class="kt-eco__nxlogo" />
 
-    <!-- the vault -->
+    <!-- the vault: coach-vault drives the vault's own hexagon -->
     <rect :x="V.x" :y="CY - 34" :width="V.w" height="68" rx="14" class="kt-eco__box is-vault" />
     <solar-server-square-bold-duotone :x="V.x + 16" :y="CY - 15" width="30" height="30" class="kt-eco__icon is-cool" />
     <text :x="V.x + 58" :y="CY + 7" class="kt-eco__name">coach-vault</text>
-    <path :d="`M${V.x + V.w / 2} ${CY + 36} V ${CY + 56}`" class="kt-eco__wire" :marker-end="`url(#${id('head')})`" />
+    <path :d="`M${VH.cx} ${CY + 36} V ${VH.cy - VH.r * H - 4}`" class="kt-eco__wire" :marker-end="`url(#${id('head')})`" />
 
-    <rect :x="V.x" :y="CY + 60" :width="V.w" height="68" rx="14" class="kt-eco__box is-vault" />
-    <solar-database-bold-duotone :x="V.x + 16" :y="CY + 79" width="30" height="30" class="kt-eco__icon is-cool" />
-    <text :x="V.x + 58" :y="CY + 101" class="kt-eco__name">vault engine</text>
-    <path :d="`M${V.x + V.w / 2} ${CY + 130} V ${CY + 150}`" class="kt-eco__wire" :marker-end="`url(#${id('head')})`" />
-
-    <rect :x="V.x" :y="CY + 154" :width="V.w" height="68" rx="14" class="kt-eco__box is-vault" />
-    <image href="/images/logos/angular.png" :x="V.x + 16" :y="CY + 172" width="30" height="32" preserveAspectRatio="xMidYMid meet" />
-    <text :x="V.x + 58" :y="CY + 195" class="kt-eco__name">climb board</text>
+    <polygon :points="hex(VH.r, VH.cx, VH.cy)" class="kt-eco__hex" />
+    <text :x="VH.cx" :y="VH.cy - 47" text-anchor="middle" class="kt-eco__label">application</text>
+    <polygon :points="hex(VH.ri, VH.cx, VH.cy)" class="kt-eco__hex is-core" />
+    <text :x="VH.cx" :y="VH.cy + 7" text-anchor="middle" class="kt-eco__name">domain</text>
 
     <!-- any agent, the second client -->
     <rect :x="A.x" y="26" :width="A.w" height="112" rx="16" class="kt-eco__notes" />
@@ -146,7 +147,9 @@ const agents = [
     <path :d="`M${A.x - 2} 82 C ${V.x + 180} 82, ${V.x + 170} 90, ${V.x + 170} ${CY - 38}`" class="kt-eco__wire is-mcp" :marker-end="`url(#${id('head')})`" />
 
     <!-- the notes -->
-    <path :d="`M${V.x + V.w + 2} ${CY + 94} H ${A.x - 4}`" class="kt-eco__wire" :marker-end="`url(#${id('head')})`" />
+    <path :d="`M${VH.cx + VH.r + 4} ${VH.cy} H ${A.x - 4}`" class="kt-eco__wire" :marker-end="`url(#${id('head')})`" />
+    <rect :x="VH.cx + VH.r + 6" :y="VH.cy - 11" width="38" height="22" rx="11" class="kt-eco__tab" />
+    <text :x="VH.cx + VH.r + 25" :y="VH.cy + 5" text-anchor="middle" class="kt-eco__tabtext">fs</text>
     <rect :x="A.x" y="186" :width="A.w" height="128" rx="16" class="kt-eco__notes" />
     <image href="/images/logos/obsidian.webp" :x="A.x + 14" y="200" width="26" height="26" />
     <text :x="A.x + 48" y="220" class="kt-eco__name">Obsidian</text>

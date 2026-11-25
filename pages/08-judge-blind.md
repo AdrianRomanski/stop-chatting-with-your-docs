@@ -249,6 +249,31 @@ status: in-progress
 status: in-progress
 ---
 
+# The vault, the same <span class="hot">hexagon</span>
+
+<div class="kt-center" style="margin-top: 4px">
+  <div style="width: 800px">
+    <VaultLayers />
+  </div>
+</div>
+
+<!--
+⏱ 0:35 · script: [FILES VaultLayers "the vault's hexagon"] The vault, the same *hexagon* | static, the twin of CoachLayers: application (filing · climb · planning) with the domain inside, the four PARA buckets; driving side coach-vault (38 MCP tools) and adapter-view (graph · climb board, Angular logo); driven side adapter-fs (NoteStore, Obsidian), adapter-markdown (FrontmatterParser, gray-matter), adapter-search (SearchRanker, FlexSearch), adapter-pdf (PdfReader, pdf.js); under it "No npm package, no Node in the domain or the application" ⏱ 35s
+Status: new 2026-11-25 (ADR-AIC-0052, 2026-11-20). Real: the projects, ports and adapters from ai-coach ARCHITECTURE.md, the 38 tools.
+
+(the hexagon) The coach's notes live in a vault, and the vault got the same treatment. Same drawing: application outside, domain inside. (PARA) The domain holds the rules of the vault: the four PARA buckets you saw, projects, areas, resources, archive, the links, the sessions, the plans.
+
+(driving side) Who drives it: coach-vault, the MCP server, thirty-eight tools, and the composition root. And the graph view in the browser, with the climb board, drawn in Angular with ng-diagram.
+
+(driven side) And what it drives, one adapter per outside dependency: the file system, which is my Obsidian vault, gray-matter for the frontmatter, FlexSearch for search, pdf.js for the books.
+
+(the line) Same rule as the coach: no npm package, no Node, in the domain or the application. Until this month, this was one library of twelve thousand lines, and sixteen of its files touched the disk directly.
+-->
+
+---
+status: in-progress
+---
+
 <h1 class="kt-cv-title" style="left: 159px"><span class="hot">Coach</span></h1>
 <h1 class="kt-cv-title" style="left: 593px"><span class="hot">Vault</span></h1>
 
@@ -261,20 +286,20 @@ status: in-progress
 </div>
 
 <!--
-⏱ 0:40 · script: [ARCH VaultBoundary "coach and vault"] *Coach* over the coach side, *Vault* over the vault side (no headline) | static, no motion, names and logos only: the coach's hexagon, Gemma (Ollama) and Argon (cloud) under it; the wall in the middle guarded by Gandalf with the Nx logo, one gate, MCP; Gandalf's comic bubble: YOU SHALL NOT PASS!; the vault: coach-vault, vault engine, climb board (Angular logo); Skills with five agent logos (Antigravity, Claude, Codex, Cursor, Kiro) and Obsidian on the right; a credit pill with Kirill's photo: vault engine by Kirill ⏱ 40s
-Status: reworked 2026-11-16 (ADR-AIC-0048). Real: the Nx rule (type:vault depends only on type:vault), the 38 tools, the import from kb-template.
+⏱ 0:40 · script: [ARCH VaultBoundary "coach and vault"] *Coach* over the coach side, *Vault* over the vault side (no headline) | static, no motion, names and logos only: the coach's hexagon, Gemma (Ollama) and Argon (cloud) under it; the wall in the middle guarded by Gandalf with the Nx logo, one gate, MCP; Gandalf's comic bubble: YOU SHALL NOT PASS!; the vault: coach-vault over the vault's own hexagon (application, domain), an fs tab on the wire to Obsidian; Skills with five agent logos (Antigravity, Claude, Codex, Cursor, Kiro) and Obsidian on the right; a credit pill with Kirill's photo: vault engine by Kirill ⏱ 40s
+Status: reworked 2026-11-16 (ADR-AIC-0048), the vault side redrawn as a hexagon 2026-11-25 (ADR-AIC-0051, ADR-AIC-0052). Real: the Nx rule (scope:coach depends only on scope:coach and scope:shared, scope:vault only on scope:vault and scope:shared), the 38 tools, the import from kb-template.
 
 (the whole picture) Zoom out from the hexagon: the coach and the vault. Until last weekend, the vault server lived in a second repo, kb-template. Now it all lives with the coach.
 
-(the coach) On the left, the hexagon you just saw. (the models) Under it, the two models: Gemma, local, on Ollama, and Argon, the judge, in the cloud.
+(the coach) On the left, the coach's hexagon. (the models) Under it, the two models: Gemma, local, on Ollama, and Argon, the judge, in the cloud.
 
-(the vault) On the right, the vault: coach-vault, my MCP vault server, thirty-eight tools, and every write is a preview first. Under it the engine. (Kirill) The vault engine is Kirill's work, from my team. Thanks, Kirill. And the climb board, drawn in Angular with ng-diagram.
+(the vault) On the right, the vault: coach-vault, my MCP vault server, thirty-eight tools, and every write is a preview first. Under it, the vault's own hexagon, the one you just saw. (Kirill) The vault engine started as Kirill's work, from my team. Thanks, Kirill.
 
-(the gate) Between them, one way through: MCP. (Obsidian) Only the vault touches my notes.
+(the gate) Between them, one way through: MCP. (Obsidian) Only the vault touches my notes, through one adapter: the file system.
 
 (Skills) And the server isn't only the coach's. Any agent plans my weeks through it: Antigravity, Claude Code, Codex, Cursor, Kiro. The skills are plain markdown, the server is plain MCP.
 
-(Gandalf) So the vault code is two folders away. Can the domain just import it? You shall not pass. That's Nx: type vault depends only on type vault. Same repo, still a wall.
+(Gandalf) So two hexagons, two folders apart. Can the coach's domain just import the vault's? You shall not pass. That's Nx: scope coach depends only on scope coach, scope vault only on scope vault. Same repo, still a wall.
 -->
 
 
