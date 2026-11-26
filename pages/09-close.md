@@ -81,9 +81,9 @@ align: center
 </EndCard>
 <div class="kt-endqrs">
   <div class="kt-endqrs__item">
-    <QR url="https://adrianromanski.github.io/stop-chatting-with-your-docs/" :size="104" />
+    <QR url="https://push-based.io/event/the-sovereign-mind-learning-with-gemini-and-gemma-adrian-romanski-wawtech" :size="104" />
     <span>Get the slides</span>
-    <small>this deck, online</small>
+    <small>the talk page on push-based.io</small>
   </div>
   <div class="kt-endqrs__item">
     <QR url="https://github.com/push-based/ai-performance-coach" :size="104" />
@@ -117,7 +117,7 @@ align: center
 </style>
 
 <!--
-⏱ 0:20 · script line 84: [END] | EndCard, two QR codes: the slides (adrianromanski.github.io/stop-chatting-with-your-docs) and the coach's repo (github.com/push-based/ai-performance-coach); the thank-you to Julian Jandl for the slide-building skill, as a chat
+⏱ 0:20 · script line 84: [END] | EndCard, two QR codes: the slides (the talk page on push-based.io) and the coach's repo (github.com/push-based/ai-performance-coach); the thank-you to Julian Jandl for the slide-building skill, as a chat
 
 Thank you. And one more thank-you, to Julian. (his bubble) He told me: Adrian, you always spend too much time on slides, last time it was a hundred hours. Here, take my skill, it'll make it faster. (my bubble) And I was having so much fun with it that this one took a hundred and fifty. (laugh) I hope you enjoyed the presentation. Want the slides? That's the top QR code. And if you want to try the coach: the bottom one is the repo.
 -->
