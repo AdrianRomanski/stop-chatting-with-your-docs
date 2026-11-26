@@ -7,11 +7,11 @@ frame: false
 class: kt-wt
 partner: /images/logos/wawtech.png
 partnerLabel: ''
-subtitle: "Architecting a Local-First AI Mind Coach in TypeScript with Gemma & Gemini 4 Argon"
+subtitle: "Learning with Gemini and Gemma Without Losing Control"
 event: '26 November 2026 · Growth Stage'
 ---
 
-# Stop Chatting with<br>Your Docs
+# The Sovereign Mind
 
 ::bg::
 
@@ -33,7 +33,7 @@ event: '26 November 2026 · Growth Stage'
 :global(.kt-wt .kt-cover__partner) { order: -1; margin: 0 0 58px !important; }
 :global(.kt-wt .kt-cover__partner img) { height: 36px !important; width: auto; }
 :global(.kt-wt .kt-cover__title h1) { font-size: 64px; font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; color: var(--kt-wt-title); }
-:global(.kt-wt .kt-cover__sub) { max-width: 560px; margin-top: 18px; font-size: 21px; font-weight: 600; line-height: 1.35; color: var(--kt-hot); opacity: 1; }
+:global(.kt-wt .kt-cover__sub) { max-width: 640px; text-wrap: balance; margin-top: 18px; font-size: 24px; font-weight: 600; line-height: 1.35; color: var(--kt-hot); opacity: 1; }
 /* name and date at the bottom left, in the template's purple */
 :global(.kt-wt .kt-cover__by) { margin-top: auto; font-size: 28px; font-weight: 500; gap: 14px; color: var(--kt-wt-ink); }
 :global(.kt-wt .kt-cover__logo) { height: 30px; }
@@ -41,7 +41,7 @@ event: '26 November 2026 · Growth Stage'
 </style>
 
 <!--
-⏱ 0:20 · script line 11: [COVER] Stop Chatting with *Your Docs*
+⏱ 0:20 · script line 11: [COVER] The Sovereign Mind | subtitle: Learning with Gemini and Gemma Without Losing Control
 Status: in-progress. WAWTech's entry slide, rebuilt from the organizers' template (Google Slides, WAWTECH_Template_white, slide 1): the white background with the rings, the WAWTech logo top left, the title in their magenta, name and date in their purple; the subtitle in PushBased red (--kt-hot). Light on a dark talk: a deliberate single-slide override (scheme: light). The slot: Thursday 26 Nov 2026, 14:30–14:55, Growth Stage (25 min).
 The previous cover background, CoverWeave (the woven notes ending on Matrix code rain), is parked in components/ for events without a template; the Matrix rain is set up for NeoGrind by the train slide (TrainOffline) on its own.
 -->
@@ -256,7 +256,7 @@ status: in-progress
 <h1 class="s">Stop learning from <span class="hot">summaries</span></h1>
 
 <div style="margin-top: 64px">
-  <Journey :stops="['stop learning from summaries', 'build the brain', 'push the challenge']" :at="0" :from="1" />
+  <Journey :stops="['stop learning from summaries', 'build the brain', 'practice concepts', 'push the challenge']" :at="0" :from="1" />
 </div>
 
 <!--

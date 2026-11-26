@@ -1,6 +1,6 @@
 ---
 theme: ./theme
-title: "Stop Chatting with Your Docs"
+title: "The Sovereign Mind: Learning with Gemini and Gemma Without Losing Control"
 info: |
   "Chat with your docs" feels like understanding, but it isn't. A local-first mind coach in
   TypeScript: Gemma questions you offline on your own notes, and Gemini 4 Argon judges your

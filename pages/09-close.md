@@ -66,7 +66,8 @@ Thank you.
 align: center
 ---
 
-<EndCard qr="https://github.com/push-based/ai-performance-coach" qr-label="Try the coach" :tags="['Design Systems', 'A11Y', 'Nx Architecture', 'Good Ways of using AI']">
+<div class="kt-endwrap">
+<EndCard :tags="['Design Systems', 'A11Y', 'Nx Architecture', 'Good Ways of using AI']">
   <div class="kt-julian">
     <div class="kt-julian__line">
       <img src="/images/people/julian-jandl.jpg" alt="Julian Jandl">
@@ -78,6 +79,18 @@ align: center
     </div>
   </div>
 </EndCard>
+<div class="kt-endqrs">
+  <div class="kt-endqrs__item">
+    <div class="kt-endqrs__img"><img src="/images/qr/pushbased.svg" alt="QR code to push-based.io"></div>
+    <span>Learn about<br>PushBased</span>
+  </div>
+  <div class="kt-endqrs__item">
+    <QR url="https://github.com/push-based/ai-performance-coach" :size="104" />
+    <span>Try the coach</span>
+    <small>the repo on GitHub</small>
+  </div>
+</div>
+</div>
 
 <style>
 /* four longer interests: a 2 × 2 grid, no separators */
@@ -93,13 +106,20 @@ align: center
 .kt-julian__bubble.is-me { border-radius: 18px 18px 4px 18px; border-color: var(--kt-hot); background: color-mix(in srgb, var(--kt-hot) 10%, var(--kt-bg)); }
 .kt-julian__bubble b { color: var(--kt-heading); white-space: nowrap; }
 .kt-julian__bubble b.hot { color: var(--kt-hot); }
-/* under the QR code: where it goes */
-:global(.kt-end__qr span) { text-align: center; }
-:global(.kt-end__qr span::after) { content: 'the repo on GitHub:\A push-based/\A ai-performance-coach'; display: block; white-space: pre; margin-top: 6px; font: 600 13px/1.4 var(--font-family-mono); color: var(--kt-muted); }
+/* two QR codes in the card's right column, stacked: PushBased, then the repo */
+.kt-endwrap { position: relative; }
+:global(.kt-end__grid.no-qr) { grid-template-columns: 184px 1fr 190px !important; }
+.kt-endqrs { position: absolute; right: 0; top: 96px; bottom: 24px; width: 190px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+.kt-endqrs__item { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+/* the SVG brings its own white background and quiet zone */
+.kt-endqrs__img { width: 120px; height: 120px; border-radius: var(--radius-lg); overflow: hidden; }
+.kt-endqrs__img img { display: block; width: 100%; height: 100%; }
+.kt-endqrs__item span { font-size: 20px; font-weight: 800; line-height: 1.15; color: var(--kt-hot); }
+.kt-endqrs__item small { font: 600 12px/1.35 var(--font-family-mono); color: var(--kt-muted); }
 </style>
 
 <!--
-⏱ 0:20 · script line 84: [END] | EndCard, QR to the coach's repo (github.com/push-based/ai-performance-coach); the thank-you to Julian Jandl for the slide-building skill, as a chat
+⏱ 0:20 · script line 84: [END] | EndCard, two QR codes: PushBased (push-based.io, made with QRCode Monkey) and the coach's repo (github.com/push-based/ai-performance-coach); the thank-you to Julian Jandl for the slide-building skill, as a chat
 
-Thank you. And one more thank-you, to Julian. (his bubble) He told me: Adrian, you always spend too much time on slides, last time it was a hundred hours. Here, take my skill, it'll make it faster. (my bubble) And I was having so much fun with it that this one took a hundred and fifty. (laugh) I hope you enjoyed the presentation. And if you want to try the coach: the QR code is the repo.
+Thank you. And one more thank-you, to Julian. (his bubble) He told me: Adrian, you always spend too much time on slides, last time it was a hundred hours. Here, take my skill, it'll make it faster. (my bubble) And I was having so much fun with it that this one took a hundred and fifty. (laugh) I hope you enjoyed the presentation. Want to learn about PushBased? That's the top QR code. And if you want to try the coach: the bottom one is the repo.
 -->

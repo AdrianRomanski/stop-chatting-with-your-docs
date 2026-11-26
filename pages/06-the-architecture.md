@@ -3,14 +3,14 @@ surface: accent-1
 align: center
 ---
 
-<h1 class="s">Push the <span class="hot">challenge</span></h1>
+<h1 class="s">Practice the <span class="hot">concepts</span></h1>
 
 <div style="margin-top: 64px">
-  <Journey :stops="['stop learning from summaries', 'build the brain', 'push the challenge']" :at="2" :from="1" />
+  <Journey :stops="['stop learning from summaries', 'build the brain', 'practice concepts', 'push the challenge']" :at="2" :from="1" />
 </div>
 
 <!--
-⏱ 0:08 · script: [PHASE] Push the *challenge*
+⏱ 0:08 · script: [PHASE] Practice the *concepts* | Group and Generate, the two quiet steps before the coach pushes
 -->
 
 ---
@@ -107,6 +107,21 @@ status: in-progress
 (the books) And a second book joins under Group and Generate: Make It Stick.
 
 (the rows) The book has a frame I built myself. And I've already been wrong about Distillation once, and fixed it. That's the soil the coach needs. Now it can push.
+-->
+
+---
+surface: accent-1
+align: center
+---
+
+<h1 class="s">Push the <span class="hot">challenge</span></h1>
+
+<div style="margin-top: 64px">
+  <Journey :stops="['stop learning from summaries', 'build the brain', 'practice concepts', 'push the challenge']" :at="3" :from="1" />
+</div>
+
+<!--
+⏱ 0:08 · script: [PHASE] Push the *challenge*
 -->
 
 ---
