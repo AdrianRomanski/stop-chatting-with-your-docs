@@ -118,7 +118,7 @@ surface: soft
 
 <SpeakerIntro>
   <template #badge>
-    <a class="kt-cred__award" href="https://meetjs.pl/js-hero-2026"><carbon-trophy /><span><b>JavaScript Hero of the Community</b> 2026</span></a>
+    <a class="kt-cred__award" href="https://meetjs.pl/js-hero-2026"><span class="kt-cred__cup"><carbon-trophy /><i>2026</i></span><span><b>JavaScript Hero</b><br><b>of the Community</b></span></a>
   </template>
   <div class="kt-cred-head">Web &amp; AI</div>
   <div class="kt-cred">
@@ -210,12 +210,17 @@ surface: soft
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--kt-warn) 55%, transparent);
   background: color-mix(in srgb, var(--kt-warn) 12%, transparent);
-  font: 600 11.5px var(--font-family-mono);
+  font: 600 11.5px/1.35 var(--font-family-mono);
   letter-spacing: 0.04em;
   color: var(--kt-muted);
   text-decoration: none !important;
   white-space: nowrap;
 }
+/* the longer award name on two lines, so the badge stays narrower than the name and never reaches the Web & AI column */
+:global(.kt-cred__award:has(br)) { border-radius: 14px; padding: 5px 12px 5px 8px; }
+/* the year under the trophy, the name beside them */
+:global(.kt-cred__cup) { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+:global(.kt-cred__cup i) { margin-top: 3px; font: 700 10px var(--font-family-mono); font-style: normal; color: var(--kt-warn); }
 :global(.kt-cred__award svg) { font-size: 16px; color: var(--kt-warn); }
 :global(.kt-cred__award b) { margin-right: 4px; color: var(--kt-heading); }
 /* easter egg: WoW badges on the photo, Horde (faction) bottom left, Warlock (class) bottom right */
