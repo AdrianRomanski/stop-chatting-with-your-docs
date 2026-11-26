@@ -118,7 +118,7 @@ surface: soft
 
 <SpeakerIntro>
   <template #badge>
-    <a class="kt-cred__award" href="https://meetjs.pl/js-hero-2026"><carbon-trophy /><span><b>JavaScript Hero</b> 2026</span></a>
+    <a class="kt-cred__award" href="https://meetjs.pl/js-hero-2026"><carbon-trophy /><span><b>JavaScript Hero of the Community</b> 2026</span></a>
   </template>
   <div class="kt-cred-head">Web &amp; AI</div>
   <div class="kt-cred">
@@ -243,7 +243,7 @@ surface: soft
 </style>
 
 <!--
-⏱ 0:35 · script line 12: [INTRO] Who I am | two sections: Web & AI (GDE Angular, GDG Wrocław, meet.js Wrocław); under my name, above the role, a small trophy: JavaScript Hero 2026 and Robotics (European Rover Challenge main judge, World Robot Olympiad judge, Machinekind community member)
+⏱ 0:35 · script line 12: [INTRO] Who I am | two sections: Web & AI (GDE Angular, GDG Wrocław, meet.js Wrocław); under my name, above the role, a small trophy: JavaScript Hero of the Community 2026 and Robotics (European Rover Challenge main judge, World Robot Olympiad judge, Machinekind community member)
 Soft dark surface. Quick: Adrian, software engineer at PushBased. Google Developer Expert in Angular, and I lead two communities here in Poland: GDG Wrocław and meet.js Wrocław. (the trophy) And last week, at JS Poland, here in Warsaw, the Polish JS community named me JavaScript Hero of the Community, for speaking in all ten meet.js cities in under a year. That's the web and AI side. The other side is robotics: I'm the main judge at the European Rover Challenge, the Mars rover competition, a judge at the World Robot Olympiad, and a member of Machinekind, the robotics and AI collective in Wrocław. Easter egg, not mentioned unless asked: the two badges on the photo are Horde (faction) and Warlock (class) from World of Warcraft. Then into phase 1. Source for the trophy: https://meetjs.pl/js-hero-2026 (JS Awards 2026, 18 Nov 2026, JS Poland, Warsaw).
 -->
 
