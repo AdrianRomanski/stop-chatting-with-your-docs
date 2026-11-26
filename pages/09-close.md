@@ -83,12 +83,10 @@ align: center
   <div class="kt-endqrs__item">
     <QR url="https://push-based.io/event/the-sovereign-mind-learning-with-gemini-and-gemma-adrian-romanski-wawtech" :size="104" />
     <span>Get the slides</span>
-    <small>the talk page on push-based.io</small>
   </div>
   <div class="kt-endqrs__item">
     <QR url="https://github.com/push-based/ai-performance-coach" :size="104" />
     <span>Try the coach</span>
-    <small>the repo on GitHub</small>
   </div>
 </div>
 </div>
@@ -113,7 +111,6 @@ align: center
 .kt-endqrs { position: absolute; right: 0; top: 96px; bottom: 24px; width: 190px; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
 .kt-endqrs__item { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
 .kt-endqrs__item span { font-size: 20px; font-weight: 800; line-height: 1.15; color: var(--kt-hot); }
-.kt-endqrs__item small { font: 600 12px/1.35 var(--font-family-mono); color: var(--kt-muted); }
 </style>
 
 <!--
