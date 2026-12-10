@@ -14,9 +14,10 @@ import { useTimeline } from '../theme/composables/useTimeline'
  *    each with a little page: raw text → read (my notes) → distilled (bold, highlight) → ◆ concept note; with
  *    `never` a dashed arc runs under the cards from the first to the last, crossed: never straight from it
  * Props:
- * - `done`: how many of the climb's seven steps are done, from the bottom (1 = Read)
+ * - `done`: how many of the climb's seven steps are done, from the bottom (1 = Read), in the code's order
+ *   (ai-performance-coach f1688f5, 2026-11-29: Elaborate is step 4, before Retrieve)
  * - `synthesized`: the concept note exists (default true: a checkpoint always follows a concept)
- * - `concept`: the concept note's title, as `coach climb` prints it
+ * - `concept`: the concept note's title, as `coach progress` prints it
  * - `gained`: rows of what the phase gave; `step` names the step it came from (or 'concept' for the note)
  * - `flow`: cards { kind: raw | read | distill | concept, title, lines, via? }; replaces `gained`. `via` names
  *   the bridge into the card: a wide pink arrow with its name on a pill and the command under it
@@ -25,10 +26,16 @@ import { useTimeline } from '../theme/composables/useTimeline'
  * - `books`: under the stairs, which book each step comes from, as brackets: Building a Second Brain over
  *   Read, the bridge, Group and Generate (synthesize the concepts, connect them); Make It Stick over Group to
  *   Space; Richard Feynman's Mental Models (the Protégé Effect) under Teach. The two books overlap on Group and
- *   Generate. Under the steps that question in a coaching style (Retrieve, Elaborate, Space: spar, study,
- *   elaborate), the styles' books: The Socratic Method, Feynman's Mental Models. Under everything, Tomorrowmind:
+ *   Generate. Under the steps that question in a coaching style (Elaborate, Retrieve, Space: elaborate, spar,
+ *   study), the styles' books: The Socratic Method, Feynman's Mental Models. Under everything, Tomorrowmind:
  *   a concept from it in every step, and the spark for the app. `books` alone shows only the stretch already
  *   climbed; `books="all"` shows every book, whole. `covers` puts each book's cover beside its name.
+ * - `domains`: under the stairs, in place of the books, the coach CLI's domains each step runs in (ai-coach
+ *   apps/cli cli.ts DOMAINS, 2026-12-08), as brackets on one row with the command on a pill: coach source
+ *   (Read, the bridge, Group), coach learn (Generate, Elaborate), coach exam (Retrieve, Space), coach teach
+ *   (Teach); the colors are AppFlow's (source blue, learn green, exam red, teach gold), and a climbed step
+ *   lights in its domain's color. All four always show, so the audience sees where we are: the domains
+ *   behind me ticked, the one I stand in filled, the ones ahead dashed and dim
  * - `tall`: taller steps and bigger names, for the stairs alone on a slide
  * - `big`: the stairs fill the slide edge to edge: taller and wider steps, a bigger me, summary and words
  * - `outsourced`: the synthesis handed to the AI: no bridge tag on Synthesize, a summary.md made by Gemini
@@ -38,18 +45,18 @@ import { useTimeline } from '../theme/composables/useTimeline'
 type Gain = { step: string; text: string }
 type Card = { kind: 'raw' | 'read' | 'distill' | 'concept'; title: string; lines: string[]; via?: string }
 const props = withDefaults(defineProps<{
-  done: number; concept: string; synthesized?: boolean; gained?: Gain[]; flow?: Card[]; never?: string; books?: boolean | 'all'; covers?: boolean; tall?: boolean; big?: boolean; outsourced?: boolean
-}>(), { synthesized: true, gained: () => [], flow: () => [], books: false, covers: false, tall: false, big: false, outsourced: false })
+  done: number; concept: string; synthesized?: boolean; gained?: Gain[]; flow?: Card[]; never?: string; books?: boolean | 'all'; covers?: boolean; domains?: boolean; tall?: boolean; big?: boolean; outsourced?: boolean
+}>(), { synthesized: true, gained: () => [], flow: () => [], books: false, covers: false, domains: false, tall: false, big: false, outsourced: false })
 
-const NAMES = ['Read', 'Group', 'Generate', 'Retrieve', 'Elaborate', 'Space', 'Teach']
+const NAMES = ['Read', 'Group', 'Generate', 'Elaborate', 'Retrieve', 'Space', 'Teach']
 const BOOK = (k: number) => (k === 0 ? 'basb' : k === 6 ? 'teach' : 'mis')
 
 // `tall`: the stairs alone on the slide, so taller steps and bigger names
 // `big`: the stairs fill the slide, wider than the content box (VBW), into the side padding
 // with books under them, the big stairs give up some height to the book rows
-const GROUND = props.big ? (props.books ? 240 : 380) : props.tall ? 240 : 150
-const BASE = props.big ? (props.books ? 62 : 100) : props.tall ? 50 : 34 // the first step's height
-const RISE = props.big ? (props.books ? 24 : 38) : props.tall ? 22 : 14 // each step this much higher than the one before
+const GROUND = props.big ? (props.books ? 240 : props.domains ? 310 : 380) : props.tall ? 240 : 150
+const BASE = props.big ? (props.books ? 62 : props.domains ? 84 : 100) : props.tall ? 50 : 34 // the first step's height
+const RISE = props.big ? (props.books ? 24 : props.domains ? 30 : 38) : props.tall ? 22 : 14 // each step this much higher than the one before
 const LBL = props.big ? 1.5 : props.tall ? 1.3 : 1 // the names and tags inside a step
 const X0 = props.big ? 64 : 60 // the first step's left edge
 const COL = props.big ? 116 : 101
@@ -57,6 +64,8 @@ const W = props.big ? 106 : 92
 const VBW = props.big ? X0 + 7 * COL + W + 14 : 880
 const R = props.big ? 26 : 19 // my face's radius
 const K = props.big ? 1.35 : 1 // the summary and its words
+// the CLI domain each block runs in (block index: Read 0, Synthesize 1, Group 2, … Teach 7)
+const DOMAIN_OF = (i: number) => (i <= 2 ? 'source' : i <= 4 ? 'learn' : i <= 6 ? 'exam' : 'teach')
 // the blocks: the seven steps (k = the step's index in the code), Synthesize slotted in after Read
 const blocks = [
   { name: 'Read', k: 0 },
@@ -67,7 +76,7 @@ const blocks = [
   i,
   x: X0 + i * COL,
   top: GROUND - BASE - i * RISE,
-  book: b.k < 0 ? 'synth' : BOOK(b.k),
+  book: props.domains ? `d-${DOMAIN_OF(i)}` : b.k < 0 ? 'synth' : BOOK(b.k),
   done: b.k < 0 ? props.synthesized : b.k < props.done,
 }))
 const lastBlock = blocks.reduce((m, b) => (b.done ? b.i : m), -1)
@@ -107,7 +116,23 @@ const striped = blocks.map(b => {
   return { i: b.i, keys, stops: keys.flatMap((k, j) => [{ k, o: j / keys.length }, { k, o: (j + 1) / keys.length }]) }
 })
 const BOOKS_H = usedRows.length ? usedRows.length * BOOK_ROW + 8 : 0
-const TY = GROUND + 16 + BOOKS_H // what the phase gave starts here
+// the CLI's domains, one row under the stairs: behind me done, the one I stand in now, the rest ahead
+const DOM_H = props.domains ? (props.big ? 48 : 44) : 0
+const domainRow = !props.domains ? [] : [
+  { key: 'source', from: 0, to: 2 },
+  { key: 'learn', from: 3, to: 4 },
+  { key: 'exam', from: 5, to: 6 },
+  { key: 'teach', from: 7, to: 7 },
+].map(d => {
+  const x1 = X0 + d.from * COL + 4
+  const x2 = X0 + d.to * COL + W - 4
+  const pw = Math.min(x2 - x1, props.big ? 136 : 124)
+  return {
+    ...d, x1, x2, cx: (x1 + x2) / 2, pw,
+    state: lastBlock >= d.from && lastBlock <= d.to ? 'now' : lastBlock > d.to ? 'done' : 'open',
+  }
+})
+const TY = GROUND + 16 + BOOKS_H + DOM_H // what the phase gave starts here
 const nextBlock = blocks.find(b => !b.done)?.i ?? -1
 const next = props.done < NAMES.length ? props.done : -1
 
@@ -245,6 +270,15 @@ const me = computed(() => {
       <text :x="b.textX" :y="b.y + (covers ? 33 : 13)" :text-anchor="b.end ? 'end' : 'start'" class="kt-climbcp__book" :class="`is-${b.key}`">{{ b.name }}</text>
     </g>
 
+    <!-- the CLI's domains: where we are -->
+    <g v-for="d in domainRow" :key="d.key" class="kt-climbcp__fade" :class="{ 'is-on': at(CMD - 0.3) }">
+      <path :d="`M${d.x1} ${GROUND + 6} V ${GROUND + 12} H ${d.x2} V ${GROUND + 6}`" class="kt-climbcp__dbracket" :class="[`is-${d.key}`, `is-${d.state}`]" />
+      <rect :x="d.cx - d.pw / 2" :y="GROUND + 18" :width="d.pw" :height="big ? 26 : 24" rx="12" class="kt-climbcp__dpill"
+        :class="[`is-${d.key}`, `is-${d.state}`, { 'is-here': d.state === 'now' && at(OUT) }]" />
+      <text :x="d.cx" :y="GROUND + (big ? 36 : 34.5)" text-anchor="middle" class="kt-climbcp__dname"
+        :class="[`is-${d.key}`, `is-${d.state}`, { 'is-here': d.state === 'now' && at(OUT) }]">{{ d.state === 'done' ? '✓ ' : '' }}coach {{ d.key }}</text>
+    </g>
+
     <!-- the AI took the synthesis step: its summary sits on it -->
     <g v-if="outsourced" class="kt-climbcp__gem" :class="{ 'is-on': at(GEM) }">
       <g class="kt-climbcp__sum" :class="{ 'is-hit': at(HIT) }">
@@ -323,6 +357,10 @@ const me = computed(() => {
 .kt-climbcp__step.is-lit.is-mis { fill: color-mix(in srgb, var(--kt-good) 22%, var(--kt-bg)); stroke: var(--kt-good); stroke-width: 2; }
 .kt-climbcp__step.is-lit.is-teach { fill: color-mix(in srgb, var(--kt-warn) 26%, var(--kt-bg)); stroke: var(--kt-warn); stroke-width: 2; }
 .kt-climbcp__step.is-next { stroke: var(--kt-c-primary-soft); stroke-dasharray: 6 5; stroke-width: 2; }
+.kt-climbcp__step.is-lit.is-d-source { fill: color-mix(in srgb, var(--kt-info) 22%, var(--kt-bg)); stroke: var(--kt-info); stroke-width: 2; }
+.kt-climbcp__step.is-lit.is-d-learn { fill: color-mix(in srgb, var(--kt-good) 22%, var(--kt-bg)); stroke: var(--kt-good); stroke-width: 2; }
+.kt-climbcp__step.is-lit.is-d-exam { fill: color-mix(in srgb, var(--kt-c-secondary) 22%, var(--kt-bg)); stroke: var(--kt-c-secondary); stroke-width: 2; }
+.kt-climbcp__step.is-lit.is-d-teach { fill: color-mix(in srgb, var(--kt-c-warning) 26%, var(--kt-bg)); stroke: var(--kt-c-warning); stroke-width: 2; }
 .kt-climbcp__step.is-lit.is-synth { fill: color-mix(in srgb, var(--kt-hot) 20%, var(--kt-bg)); stroke: var(--kt-hot); stroke-width: 2; }
 .kt-climbcp__name { font-size: 14px; font-weight: 800; fill: var(--kt-heading); }
 .kt-climbcp__name.is-open { fill: var(--kt-muted); }
@@ -383,7 +421,6 @@ const me = computed(() => {
 .kt-climbcp__book { font: 700 11px var(--font-family-mono); }
 .kt-climbcp.has-covers .kt-climbcp__book { font-size: 12.5px; }
 .kt-climbcp.is-tall .kt-climbcp__name { font-size: 14.5px; letter-spacing: -0.015em; }
-.kt-climbcp.is-tall .kt-climbcp__next,
 .kt-climbcp__covershadow { fill: var(--kt-bg); opacity: 0.6; }
 .kt-climbcp__book.is-basb { fill: var(--kt-info); }
 .kt-climbcp__book.is-mis { fill: var(--kt-good); }
@@ -406,6 +443,22 @@ const me = computed(() => {
 .kt-climbcp__tag.is-read { fill: var(--kt-info); }
 .kt-climbcp__tag.is-concept { fill: var(--kt-hot); }
 .kt-climbcp__text { font-size: 15px; fill: var(--kt-fg); }
+
+/* the CLI's domains under the stairs: done ticked, now filled, open dashed and dim */
+.kt-climbcp__dbracket { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke: var(--tone); }
+.kt-climbcp__dbracket.is-open { stroke: var(--kt-line-strong); stroke-dasharray: 5 5; }
+.kt-climbcp__dpill { fill: var(--kt-bg); stroke: var(--tone); stroke-width: 1.5; transition: fill 0.4s; }
+.kt-climbcp__dpill.is-open { stroke: var(--kt-line-strong); stroke-dasharray: 4 4; }
+.kt-climbcp__dpill.is-now { stroke-width: 2; }
+.kt-climbcp__dpill.is-here { fill: var(--tone); }
+.kt-climbcp__dname { font: 800 12px var(--font-family-mono); fill: var(--tone); transition: fill 0.4s; }
+.kt-climbcp__dname.is-open { fill: var(--kt-muted); font-weight: 600; }
+.kt-climbcp__dname.is-here { fill: var(--kt-bg); }
+.kt-climbcp.is-big .kt-climbcp__dname { font-size: 14px; }
+.kt-climbcp__dbracket.is-source, .kt-climbcp__dpill.is-source, .kt-climbcp__dname.is-source { --tone: var(--kt-info); }
+.kt-climbcp__dbracket.is-learn, .kt-climbcp__dpill.is-learn, .kt-climbcp__dname.is-learn { --tone: var(--kt-good); }
+.kt-climbcp__dbracket.is-exam, .kt-climbcp__dpill.is-exam, .kt-climbcp__dname.is-exam { --tone: var(--kt-c-secondary); }
+.kt-climbcp__dbracket.is-teach, .kt-climbcp__dpill.is-teach, .kt-climbcp__dname.is-teach { --tone: var(--kt-c-warning); }
 
 /* the trail */
 .kt-climbcp__card { fill: color-mix(in srgb, var(--kt-fg) 4%, var(--kt-bg)); stroke: var(--kt-card-line); stroke-width: 1.5; }

@@ -4,12 +4,14 @@ import { useId } from 'vue'
 /**
  * ai-coach as ports and adapters (ARCHITECTURE.md): a hexagon, "application" with the "domain"
  * hexagon inside it, holding the four coaching styles (feynman, socratic, cornell, devil; domain
- * coaching-style.ts). On the driving side, the terminal and "cli", the composition root, pointing
- * in. On the driven side, the four adapters, each with its logo or icon, plugging into the port it
- * implements. The slide names two ports at most, the ones that matter, never "+ N more" (all of them:
+ * coaching-style.ts). On the driving side, two composition roots pointing in: "cli", the terminal, and
+ * "coach-mcp" (apps/coach-mcp-server, DEC-AIC-0071, 2026-12-08: decision ranking, rank_decisions, for AI
+ * agents over MCP). On the driven side, the five adapters, each with its logo or icon, plugging into the port it
+ * implements (adapter-basal · DecisionModel added by DEC-AIC-0069, 2026-12-06: Basal ranks candidate options;
+ * observed at 2097bfe, 2026-12-09). The slide names two ports at most, the ones that matter, never "+ N more" (all of them:
  * adapter-vault-mcp McpVault: NotesRepository, Library, SessionLog, VaultFiling; adapter-ollama:
  * SparringPartner + 6 more, the synthesis, structure, study, elaboration and teach partners and the style
- * classifier; gemini · Judge; local-state · PendingJudgements, Clock). Every arrow points inward. Static: no motion. No props.
+ * classifier; gemini · Judge; basal · DecisionModel; local-state · PendingJudgements, Clock). Every arrow points inward. Static: no motion. No props.
  */
 const at = (_t: number) => true
 const uid = useId()
@@ -26,6 +28,13 @@ const hex = (r: number) =>
     .map(([x, y]) => `${CX + x},${CY + y}`).join(' ')
 // x of the outer hexagon's right edge at height y
 const edgeX = (y: number) => CX + R - (Math.abs(y - CY) / (R * H)) * (R / 2)
+const leftX = (y: number) => 2 * CX - edgeX(y)
+// the driving side: two composition roots, the terminal's cli and the agents' coach-mcp
+const DH = 74
+const drivers = [
+  { name: 'cli', does: 'composition root', cy: CY - 48 },
+  { name: 'coach-mcp', does: 'agents · MCP', cy: CY + 48 },
+].map(d => ({ ...d, y: d.cy - DH / 2, ex: leftX(d.cy) }))
 
 // the coaching styles, as chips in a 2 × 2 grid inside the domain
 const SW = 70
@@ -40,14 +49,15 @@ const styles = ['feynman', 'socratic', 'cornell', 'devil'].map((name, i) => ({
 
 const AX = 690
 const AW = 200
-const AH = 70
+const AH = 60
 const adapters = [
-  { name: 'vault-mcp', tech: 'coach-vault · MCP', port: ['NotesRepository · SessionLog'], tone: 'local', logo: '/images/logos/pushbased-mark.png' },
+  { name: 'vault-mcp', tech: 'coach-vault-mcp', port: ['NotesRepository · SessionLog'], tone: 'local', logo: '/images/logos/pushbased-mark.png' },
   { name: 'ollama', tech: 'Gemma · offline', port: ['SparringPartner'], tone: 'local', logo: '/images/logos/gemma-mark.png' },
   { name: 'gemini', tech: 'Argon · online', port: ['Judge'], tone: 'cloud', logo: '/images/logos/gemini-mark.png' },
+  { name: 'basal', tech: 'Basal · ranking', port: ['DecisionModel'], tone: 'local', logo: '', icon: 'rank' },
   { name: 'local-state', tech: 'queue · clock', port: ['PendingJudgements · Clock'], tone: 'local', logo: '' },
 ].map((a, i) => {
-  const cy = 84 + i * 84
+  const cy = 68 + i * 72
   const ex = edgeX(cy)
   return { ...a, cy, y: cy - AH / 2, ex, lx: (ex + AX) / 2, on: 1.0 + i * 0.15 }
 })
@@ -55,7 +65,7 @@ const adapters = [
 
 <template>
   <svg class="kt-clayers" viewBox="0 0 900 390" role="img"
-    aria-label="Ports and adapters: the application hexagon with the domain inside, holding the four coaching styles: feynman, socratic, cornell, devil. On the driving side the terminal and the cli, the composition root. On the driven side four adapters plug into the application's ports: vault-mcp for coach-vault, the vault server over MCP, ollama for Gemma's seven partners, gemini for Argon, local-state for the queue and the clock. Every arrow points inward.">
+    aria-label="Ports and adapters: the application hexagon with the domain inside, holding the four coaching styles: feynman, socratic, cornell, devil. On the driving side two composition roots: the cli for the terminal, and coach-mcp, which offers decision ranking to AI agents over MCP. On the driven side five adapters plug into the application's ports: vault-mcp for coach-vault-mcp, the vault server over MCP, ollama for Gemma's seven partners, gemini for Argon, basal for Basal, which ranks options, local-state for the queue and the clock. Every arrow points inward.">
     <defs>
       <marker :id="id('head')" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
         <path d="M1 1 L 9 5 L 1 9" class="kt-clayers__head" />
@@ -90,15 +100,15 @@ const adapters = [
       <text :x="st.x + SW / 2" :y="st.y + 15" text-anchor="middle" class="kt-clayers__stylename">{{ st.name }}</text>
     </g>
 
-    <!-- driving: terminal → cli → application -->
-    <g class="kt-clayers__part" :class="{ 'is-on': at(0.7) }">
-      <rect x="10" :y="CY - 45" width="170" height="90" rx="16" class="kt-clayers__box is-app" />
-      <solar-file-terminal-bold-duotone x="81" :y="CY - 36" width="28" height="28" class="kt-clayers__icon" />
-      <text x="95" :y="CY + 14" text-anchor="middle" class="kt-clayers__name">cli</text>
-      <text x="95" :y="CY + 32" text-anchor="middle" class="kt-clayers__does">composition root</text>
+    <!-- driving: the terminal's cli and the agents' coach-mcp → application -->
+    <g v-for="d in drivers" :key="d.name" class="kt-clayers__part" :class="{ 'is-on': at(0.7) }">
+      <rect x="10" :y="d.y" width="170" :height="DH" rx="16" class="kt-clayers__box is-app" />
+      <solar-file-terminal-bold-duotone v-if="d.name === 'cli'" x="22" :y="d.cy - 14" width="28" height="28" class="kt-clayers__icon" />
+      <image v-else href="/images/logos/mcp.svg" x="22" :y="d.cy - 14" width="28" height="28" class="kt-clayers__mcp" />
+      <text x="60" :y="d.cy - 1" class="kt-clayers__name">{{ d.name }}</text>
+      <text x="60" :y="d.cy + 17" class="kt-clayers__does">{{ d.does }}</text>
+      <path :d="`M182 ${d.cy} H ${d.ex - 4}`" class="kt-clayers__wire" :marker-end="`url(#${id('head')})`" />
     </g>
-    <path :d="`M182 ${CY} H ${CX - R - 4}`" class="kt-clayers__wire kt-clayers__part" :class="{ 'is-on': at(0.85) }"
-      :marker-end="`url(#${id('head')})`" />
 
     <!-- driven: each adapter → its port -->
     <g v-for="a in adapters" :key="a.name" class="kt-clayers__part" :class="{ 'is-on': at(a.on) }">
@@ -107,6 +117,7 @@ const adapters = [
       <text v-for="(p, j) in a.port" :key="p" :x="a.lx" :y="a.cy - 8 - (a.port.length - 1 - j) * 13" text-anchor="middle" class="kt-clayers__portname">{{ p }}</text>
       <rect :x="AX" :y="a.y" :width="AW" :height="AH" rx="14" class="kt-clayers__box" :class="`is-${a.tone}`" />
       <image v-if="a.logo" :href="a.logo" :x="AX + 14" :y="a.cy - 13" width="26" height="26" preserveAspectRatio="xMidYMid meet" />
+      <solar-ranking-bold-duotone v-else-if="a.icon === 'rank'" :x="AX + 13" :y="a.cy - 14" width="28" height="28" class="kt-clayers__icon is-cool" />
       <solar-history-bold-duotone v-else :x="AX + 13" :y="a.cy - 14" width="28" height="28" class="kt-clayers__icon is-cool" />
       <text :x="AX + 52" :y="a.cy - 2" class="kt-clayers__aname">
         <tspan class="kt-clayers__pre">adapter-</tspan>{{ a.name }}

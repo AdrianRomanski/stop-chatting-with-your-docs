@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Climb step 5, Elaborate, on one static slide: replaces ElaborateSteps and the three ElaborateTurn
+ * Climb step 4, Elaborate (before Retrieve since ai-performance-coach f1688f5, 2026-11-29), on one static slide: replaces ElaborateSteps and the three ElaborateTurn
  * slides. Three columns in the order `coach elaborate Distillation` asks them: why, connect, apply.
  * Each column: the kind, Gemma's question (the code's fixed wording, ai-performance-coach
  * `fallbackQuestions`, connect in the feynman style), my answer, shortened from the speaker's answers

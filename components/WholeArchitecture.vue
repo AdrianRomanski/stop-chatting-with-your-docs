@@ -6,7 +6,7 @@ import { useId } from 'vue'
  * (ai-performance-coach ARCHITECTURE.md, .agents/skills/README.md; ADR-AIC-0048, ADR-AIC-0051,
  * ADR-AIC-0052, ADR-AIC-0059; observed at 18c3b90, 2026-11-25). Left to right along one line:
  * cli → the coach's hexagon (application, domain inside) → vault-mcp, then the wall with its one
- * gate, MCP (Nx: scope:coach never imports scope:vault), then coach-vault → the vault's hexagon ←
+ * gate, MCP (Nx: scope:coach never imports scope:vault), then coach-vault-mcp (the vault MCP server; was coach-vault before DEC-AIC-0061 split off the view's server) → the vault's hexagon ←
  * adapter-view ← HTTP ← data-access of the vault view; a second wall between vault and vault view,
  * an Nx pill on top, one gate, HTTP (scope:vault-view only depends on scope:vault-view and
  * scope:shared, architecture:layered only on layered; the view owns its DTOs, ADR-AIC-0059). Nx shows where it checks
@@ -25,7 +25,10 @@ import { useId } from 'vue'
  * line so the HTTP wire runs straight: vault-view (Angular logo), feat-graph · feat-plans · feat-climb, data-access and ui,
  * util, every arrow down. Column labels:
  * "coach · hexagonal", "vault · hexagonal", "vault view · layered". Under it: "Domains, hexagons,
- * layers: every boundary checked by [Nx logo]". Static: no motion. No props.
+ * layers: every boundary checked by [Nx logo]". Checked against 2097bfe (2026-12-09): the coach has two
+ * composition roots stacked on the left, cli and coach-mcp (apps/coach-mcp-server, DEC-AIC-0071: decision
+ * ranking for AI agents over MCP), and a fourth driven adapter, Basal (adapter-basal · DecisionModel,
+ * DEC-AIC-0069). Static: no motion. No props.
  */
 const uid = useId()
 const id = (name: string) => `kt-whole-${name}-${uid}`
@@ -53,7 +56,7 @@ const SERVER = { x: 432 }
 const VIEWAD = { x: 692 }
 const boxes = [
   { x: MCPBOX.x, name: 'vault-mcp', tone: 'adapter' },
-  { x: SERVER.x, name: 'coach-vault', tone: 'vault' },
+  { x: SERVER.x, name: 'coach-vault-mcp', tone: 'vault', fit: true },
   { x: VIEWAD.x, name: 'adapter-view', tone: 'adapter' },
 ]
 
@@ -85,8 +88,15 @@ const chips = (from: number, to: number, hx: number, list: { name: string, logo?
 const coachChips = chips(2, WALL - 14, COACH, [
   { name: 'Gemma', logos: ['/images/logos/gemma-mark.png', '/images/logos/ollama.svg'] },
   { name: 'Argon', logos: ['/images/logos/gemini-mark.png', '/images/logos/google-cloud.svg'] },
+  { name: 'Basal', icon: 'rank' },
   { name: 'local-state', icon: 'history' },
 ])
+/** the coach's two composition roots, stacked left of its hexagon; arrows land on its left edges */
+const DRV = { h: 40, dy: 32 }
+const drivers = [
+  { name: 'cli', w: 64, cy: CY - DRV.dy },
+  { name: 'coach-mcp', w: 80, cy: CY + DRV.dy },
+].map(d => ({ ...d, ex: COACH - R + DRV.dy * (R / 2) / HH }))
 const vaultChips = chips(WALL + 14, WALL2 - 14, VAULT, [
   { name: 'file-system', logo: '/images/logos/obsidian.webp' },
   { name: 'markdown', icon: 'tag' },
@@ -146,7 +156,7 @@ const badges = [
 
 <template>
   <svg class="kt-whole" viewBox="0 0 1100 462" role="img"
-    aria-label="The whole architecture in one row. The coach, hexagonal: the cli drives the coach's hexagon, application with the domain inside; its adapters are vault-mcp, Gemma on Ollama, Argon on Google Cloud, and local-state. A wall with the Nx logo, no imports across domains, has one gate, MCP. Behind it the vault, also hexagonal: coach-vault drives the vault's hexagon, and so does adapter-view; its adapters are file-system for the Obsidian notes, markdown, search and pdf. The planning skills, run by Antigravity, Claude Code, Codex, Cursor or Kiro, reach coach-vault over MCP too. On the right the vault view, layered: the vault-view app, the graph, plans and climb features, data-access and ui, and util, every arrow down; data-access calls adapter-view over HTTP. A second Nx wall, gate HTTP, keeps the view apart. Nx badges: in each hexagon the core never imports adapters; in the view, only import layers below. Domains, hexagons, layers: every boundary checked by Nx.">
+    aria-label="The whole architecture in one row. The coach, hexagonal: the cli and coach-mcp, its MCP server for AI agents, drive the coach's hexagon, application with the domain inside; its adapters are vault-mcp, Gemma on Ollama, Argon on Google Cloud, Basal for ranking decisions, and local-state. A wall with the Nx logo, no imports across domains, has one gate, MCP. Behind it the vault, also hexagonal: coach-vault-mcp drives the vault's hexagon, and so does adapter-view; its adapters are file-system for the Obsidian notes, markdown, search and pdf. The planning skills, run by Antigravity, Claude Code, Codex, Cursor or Kiro, reach coach-vault-mcp over MCP too. On the right the vault view, layered: the vault-view app, the graph, plans and climb features, data-access and ui, and util, every arrow down; data-access calls adapter-view over HTTP. A second Nx wall, gate HTTP, keeps the view apart. Nx badges: in each hexagon the core never imports adapters; in the view, only import layers below. Domains, hexagons, layers: every boundary checked by Nx.">
     <defs>
       <marker :id="id('head')" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
         <path d="M1 1 L 9 5 L 1 9" class="kt-whole__head" />
@@ -158,11 +168,17 @@ const badges = [
     <text :x="VAULT" y="30" text-anchor="middle" class="kt-whole__side">vault · <tspan class="is-hex">hexagonal</tspan></text>
     <text :x="VX + VW / 2" y="30" text-anchor="middle" class="kt-whole__side">vault view · <tspan class="is-layer">layered</tspan></text>
 
-    <!-- the coach -->
-    <rect x="0" :y="CY - BH / 2" width="64" :height="BH" rx="12" class="kt-whole__box is-app" />
-    <solar-file-terminal-bold-duotone x="8" :y="CY - 10" width="20" height="20" class="kt-whole__icon" />
-    <text x="33" :y="CY + 5" class="kt-whole__bname">cli</text>
-    <path :d="`M66 ${CY} H ${COACH - R - 4}`" class="kt-whole__wire" :marker-end="`url(#${id('head')})`" />
+    <!-- the coach, driven by the terminal's cli and the agents' coach-mcp -->
+    <g v-for="d in drivers" :key="d.name">
+      <rect x="0" :y="d.cy - DRV.h / 2" :width="d.w" :height="DRV.h" rx="12" class="kt-whole__box is-app" />
+      <template v-if="d.name === 'cli'">
+        <solar-file-terminal-bold-duotone x="8" :y="d.cy - 10" width="20" height="20" class="kt-whole__icon" />
+        <text x="33" :y="d.cy + 5" class="kt-whole__bname">cli</text>
+      </template>
+      <text v-else :x="d.w / 2" :y="d.cy + 5" text-anchor="middle" class="kt-whole__bname is-sm"
+        :textLength="d.w - 12" lengthAdjust="spacingAndGlyphs">{{ d.name }}</text>
+      <path :d="`M${d.w + 2} ${d.cy} H ${d.ex - 4}`" class="kt-whole__wire" :marker-end="`url(#${id('head')})`" />
+    </g>
 
     <polygon :points="hex(R, COACH)" class="kt-whole__hex" />
     <text :x="COACH" :y="CY - 41" text-anchor="middle" class="kt-whole__label">application</text>
@@ -182,7 +198,8 @@ const badges = [
     <path :d="`M${VIEWAD.x - 2} ${CY} H ${VAULT + R + 4}`" class="kt-whole__wire" :marker-end="`url(#${id('head')})`" />
     <g v-for="b in boxes" :key="b.name">
       <rect :x="b.x" :y="CY - BH / 2" :width="BW" :height="BH" rx="12" class="kt-whole__box" :class="`is-${b.tone}`" />
-      <text :x="b.x + BW / 2" :y="CY + 9" text-anchor="middle" class="kt-whole__bname is-sm">{{ b.name }}</text>
+      <text :x="b.x + BW / 2" :y="CY + 9" text-anchor="middle" class="kt-whole__bname is-sm"
+        :textLength="b.fit ? BW - 10 : undefined" :lengthAdjust="b.fit ? 'spacingAndGlyphs' : undefined">{{ b.name }}</text>
       <g v-if="b.tone === 'adapter'">
         <rect :x="b.x + BW / 2 - 40" :y="CY - BH / 2 - 10" width="80" height="20" rx="10" class="kt-whole__tab" />
         <solar-plug-circle-bold-duotone :x="b.x + BW / 2 - 33" :y="CY - BH / 2 - 6" width="12" height="12" class="kt-whole__tabicon" />
@@ -240,6 +257,7 @@ const badges = [
         <image v-for="(l, j) in c.logos" :key="l" :href="l" :x="c.mx - 28 + j * 32" :y="CHIP.y + 8" width="24" height="24" preserveAspectRatio="xMidYMid meet" />
       </template>
       <image v-else-if="c.logo" :href="c.logo" :x="c.mx - 12" :y="CHIP.y + 8" width="24" height="24" preserveAspectRatio="xMidYMid meet" />
+      <solar-ranking-bold-duotone v-else-if="c.icon === 'rank'" :x="c.mx - 12" :y="CHIP.y + 8" width="24" height="24" class="kt-whole__icon is-cool" />
       <solar-history-bold-duotone v-else-if="c.icon === 'history'" :x="c.mx - 12" :y="CHIP.y + 8" width="24" height="24" class="kt-whole__icon is-cool" />
       <solar-hashtag-square-bold-duotone v-else-if="c.icon === 'tag'" :x="c.mx - 12" :y="CHIP.y + 8" width="24" height="24" class="kt-whole__icon is-cool" />
       <solar-magnifer-bold-duotone v-else-if="c.icon === 'search'" :x="c.mx - 12" :y="CHIP.y + 8" width="24" height="24" class="kt-whole__icon is-cool" />

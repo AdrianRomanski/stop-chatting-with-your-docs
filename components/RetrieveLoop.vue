@@ -2,7 +2,7 @@
 import { useId } from 'vue'
 
 /**
- * Step 4 of the climb, Retrieve, as one loop (the ring of CoachLoop, without the rest of the climb).
+ * Step 5 of the climb, Retrieve, as one loop (the ring of CoachLoop, without the rest of the climb).
  * 1. spar, top left: the coach questions me offline with Gemma 4B, in one of four training styles,
  *    and Gemma 12B, also offline, checks my answer against the core assertions.
  * 2. fail → I ask for a study session (study, bottom) → spar again.

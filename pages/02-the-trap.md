@@ -55,7 +55,7 @@ Fluency with a text. That's exactly what an AI summary gives you. That was my su
 <!--
 ⏱ 0:20 · script: [CHECKPOINT ClimbCheckpoint "the climb"] I only stood on the first *step*
 
-(the stairs) Here's the climb from fluency to mastery. Read, then synthesize, then Group, Generate, Retrieve, Elaborate, Space, and at the top: Teach.
+(the stairs) Here's the climb from fluency to mastery. Read, then synthesize, then Group, Generate, Elaborate, Retrieve, Space, and at the top: Teach.
 
 (I hop on Read) And me with those two hundred pages? I read every single one. One step.
 

@@ -10,53 +10,7 @@ align: center
 </div>
 
 <!--
-⏱ 0:08 · script: [PHASE] Practice the *concepts* | Group and Generate, the two quiet steps before the coach pushes
--->
-
----
-status: in-progress
----
-
-# Sort the book into <span class="hot">layers</span>
-
-<div class="kt-center" style="margin-top: 8px">
-  <GroupLayers />
-</div>
-
-<!--
-⏱ 0:50 · script: [STAGE GroupLayers "climb step 2 · coach group"] Sort the book into *layers* | coach group on Building a Second Brain: ten concepts, unsorted, fly into four layers I name (Capture, Organize, Distill, Express, top to bottom), builds-on arrows up the stack, one cycle refused, the rules ticked, Gemma's question ⏱ 35s
-
-Before the coach pushes me, two quieter steps. (2, Group) First, Group. (the command) Again one CLI command: coach group, on the whole book.
-
-(the tray) Synthesize left me ten concept notes from Building a Second Brain. A list. Unsorted. Hard to remember.
-
-(the layers) So I group them, and the groups are mine. Some already exist in my knowledge base: Capture and Organize, with concepts from earlier books already in them. I just reuse them. (+ new) The rest I create myself, empty: Distill, Express. Here named after the book; the names are mine to pick. (the chips fly) Then I add the concepts to each group. Every concept goes into exactly one. Green: it belongs there. Distillation, the one we followed, lands in Distill.
-
-(two go red) But I'm not perfect. Executive summary went into Capture, Hemingway bridge into Organize. (Gemma) And here the AI gives me no answers. It doesn't fix it for me. It gives me a hint: an executive summary comes after you've marked up a note. (I think, I move it, green) Right, I write it on top, after I've distilled. So: Distill. Then: a Hemingway bridge is what you leave for your next work session. (green) That's expressing, not organizing. Gemma hints; I think; I move it.
-
-(the arrows) And each layer builds on the one above it: you can't organize what you never captured.
-
-(hints, not answers) That's the rule: Gemma may point at what a concept does, to correct my thinking, but it never names a group or proposes a move. The frame has to be mine.
--->
-
----
-status: in-progress
----
-
-# Two steps up the <span class="hot">climb</span>
-
-<div class="kt-center">
-  <ClimbCheckpoint :done="2" concept="Distillation" books covers big />
-</div>
-
-<!--
-⏱ 0:15 · script: [CHECKPOINT ClimbCheckpoint "the climb so far"] Two steps up the *climb*
-
-(I hop on, step by step) Back to the stairs. Read, synthesize, and now Group. (I land on Group) My concepts sit in groups I made myself.
-
-(the books under it) And under the steps, the books they come from: Building a Second Brain under Read to Group, Make It Stick joining at Group, and Tomorrowmind under all of it.
-
-(next: Generate) Next step: Generate.
+⏱ 0:08 · script: [PHASE] Practice the *concepts* | the CLI's learn domain: Generate and Elaborate, the two quiet steps before the coach pushes
 -->
 
 ---
@@ -72,7 +26,7 @@ status: in-progress
 <!--
 ⏱ 0:45 · script: [STAGE GenerateGuess "climb step 3 · coach generate"] A name, a blank page, all you *know* | five beats: name only (Reveal grey, "write first") → I write all I know → reveal: three real core assertions → mark each against what I wrote: got it / wrong / got it → Gemma 12B checks: both got its hold, the wrong one gets a hint on what's wrong → my correction in my own words → solved, passed ⏱ 45s
 
-(3, Generate) The second quiet step: Generate. And it's the strangest one: I answer before I study.
+(3, Generate) The book is in. Now I learn it, and the CLI has a word for this part: learn. Two quiet steps. First, Generate. And it's the strangest one: I answer before I study.
 
 (1, name only) coach generate, on one concept. All I get is its name, Distillation, and a blank page. The note stays closed, the Reveal button is grey. The code won't open the note until I've written.
 
@@ -96,17 +50,70 @@ status: in-progress
 # Three steps up the <span class="hot">climb</span>
 
 <div class="kt-center" style="margin-top: 10px">
-  <ClimbCheckpoint :done="3" concept="Distillation" books covers />
+  <ClimbCheckpoint :done="3" concept="Distillation" domains tall />
 </div>
 
 <!--
-⏱ 0:20 · script: [CHECKPOINT ClimbCheckpoint "the climb so far"] Three steps up the *climb* ⏱ 20s
+⏱ 0:20 · script: [CHECKPOINT ClimbCheckpoint "the climb so far"] Three steps up the *climb* | the stairs to Generate, Elaborate next; source ticked, coach learn filled ⏱ 20s
+Status: 2026-12-09: the books under the stairs replaced by the CLI's domains (ai-coach apps/cli cli.ts DOMAINS): coach source, learn, exam, teach; the one I stand in is filled.
 
-(the stairs, I hop up) Back to the stairs. Read, the bridge, and now Group and Generate.
+(the stairs, I hop up) Back to the stairs. Read, the bridge, Group, and now Generate.
 
-(the books) And a second book joins under Group and Generate: Make It Stick.
+(the domains) Source is ticked. (learn, filled) We're in learn now.
 
-(the rows) The book has a frame I built myself. And I've already been wrong about Distillation once, and fixed it. That's the soil the coach needs. Now it can push.
+(the rows) The book has a frame I built myself. And I've already been wrong about Distillation once, and fixed it.
+
+(next) One more quiet step before the coach pushes: Elaborate.
+-->
+
+---
+status: in-progress
+---
+
+# Elaborate: how does it fit my <span class="hot">world</span>?
+
+<div class="kt-center" style="margin-top: 0px">
+  <ElaborateAll />
+</div>
+
+<!--
+⏱ 1:15 · script: [STEPS ElaborateAll "climb step 4 · elaborate"] Elaborate: how does it fit my *world*? | static, one slide for the whole step (was ElaborateSteps + three ElaborateTurn slides): three columns in the order the coach asks, why · connect · apply; in each, Gemma's question, my answer with the code's check, and what the code needs; at the foot: checked in code, not graded, no review, into ## My elaborations ⏱ 75s
+Status: merged 2026-11-16; moved before Retrieve 2026-12-08 (ai-coach f1688f5, 2026-11-29: Elaborate is step 4 in the code). Real: the questions (the code's fixed wording) and the rules. Illustrative: my answers (written 2026-11-14, shortened here).
+
+(4, Elaborate) The second learn step. Generate asked: what do I already know? Elaborate looks outward: how does it fit into everything else I know? coach elaborate asks three questions, always in this order. On Distillation.
+
+(1, why) Why is Distillation built this way? What would break if it were not? My answer: thin layers, because Future Me, opening a note under a deadline, has ten seconds, not ten minutes. Otherwise a wall of text gets skipped. (✓ a reason) The code only takes an answer with a reason in it: because, so that, otherwise. And Gemma may dig with a follow-up: what has to be true for that to work? Each pass keeps only ten to twenty percent of the layer before it.
+
+(2, connect) What everyday thing is it like? No jargon. (my answer) Like reducing a sauce: you simmer it down until only the flavor is left. The way an Executive summary keeps just the one decision that matters. (✓ linked) A real link: connect takes a link to anything: a note, a project, an area. A nice metaphor that links to nothing is still an island. And this is the one question the note's style rewords: this note is Feynman, plain words. You'll meet the four styles in a minute.
+
+(3, apply) Where would you use it this month? In my project, Stop Chatting with Your Docs: five books of notes become this talk, without re-reading twelve hundred pages the night before WAWTech. (✓ 1.Projects) Apply only counts with a project: accepted.
+
+(the foot) No model checks these: plain TypeScript does. Nothing is graded, no review gets scheduled. The answers go into the note, under My elaborations. Step four: done.
+-->
+
+---
+status: in-progress
+---
+
+# Four steps up the <span class="hot">climb</span>
+
+<div class="kt-center" style="margin-top: 0px">
+  <ClimbCheckpoint :done="4" concept="Distillation" domains tall />
+</div>
+
+<!--
+⏱ 0:20 · script: [CHECKPOINT ClimbCheckpoint "the climb so far"] Four steps up the *climb* | the stairs to Elaborate, Retrieve next; source ticked, coach learn filled, exam ahead ⏱ 20s
+Status: reworked 2026-12-08: Elaborate is step 4 (ai-coach f1688f5); was the Five steps checkpoint after Retrieve. 2026-12-09: the books under the stairs replaced by the CLI's domains.
+
+(the stairs, I hop up) Back to the stairs. Read, the bridge, Group, Generate, and now Elaborate.
+
+Three more threads to the idea: a reason, a link, a real place. Not graded, no review.
+
+(learn, filled) That closes learn: Generate and Elaborate. (exam, dashed) Next door: exam.
+
+(the rows) So the book has a frame I built myself, I've been wrong about Distillation once and fixed it, and it's tied to my world. That's the soil the coach needs.
+
+(next) Four steps. Now it can push: Retrieve.
 -->
 
 ---
@@ -121,7 +128,7 @@ align: center
 </div>
 
 <!--
-⏱ 0:08 · script: [PHASE] Push the *challenge*
+⏱ 0:08 · script: [PHASE] Push the *challenge* | the CLI's exam domain: spar, judge, due (Retrieve and Space); study, a learn command, comes in where a spar fails
 -->
 
 ---
@@ -279,9 +286,9 @@ status: in-progress
 
 <!--
 ⏱ 0:45 · script: [STAGE StudySession "coach study"] Study the *gap* | four beats: the open gap from the failed round (highlight portions of the bold), coach study → Gemma 4B asks a guiding question, never the answer → try 1: a miss, and the author's words to reread, Building a Second Brain p. 119 → try 2 in my own words: gap closed → coach spar again: pass ⏱ 45s
-Status: new 2026-11-16 (ADR-AIC-0017, ADR-AIC-0020). Real: the rules and the book quote (p. 119). Illustrative: my two tries.
+Status: new 2026-11-16 (ADR-AIC-0017, ADR-AIC-0020); 2026-12-08: kept after SparRound although coach study is in the CLI's learn domain, since it needs a failed round's gap. Real: the rules and the book quote (p. 119). Illustrative: my two tries.
 
-(1, gap) coach study takes the gap from the round I just failed: the learner highlights portions of the bolded text. Offline, and nothing is recorded. It doesn't change my score.
+(1, gap) Study is a learn command, but the exam is what sends me there. coach study takes the gap from the round I just failed: the learner highlights portions of the bolded text. Offline, and nothing is recorded. It doesn't change my score.
 
 (2, guide) Gemma asks one guiding question. After you bold, what do you do with only the bold? It points at the gap. It never gives me the answer.
 

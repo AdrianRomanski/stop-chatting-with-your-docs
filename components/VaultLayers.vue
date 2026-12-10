@@ -7,9 +7,9 @@ import { useId } from 'vue'
  * and one adapter per outside dependency). Same drawing as CoachLayers: a hexagon, "application"
  * (the Vault facade) with the "domain" hexagon inside it, holding the
  * four PARA buckets (projects, areas, resources, archive; domain para.ts). Driving side, two boxes
- * pointing in: coach-vault (apps/vault-server, the composition root, composeVault; its 38 MCP tools
+ * pointing in: coach-vault-mcp (apps/vault-mcp-server, a composition root, composeVault; its 38 MCP tools
  * are the driving adapter) and adapter-view (the loopback HTTP server: JSON for the Angular vault
- * view, ADR-AIC-0059; the view itself is on the ViewLayers slide). Driven side, the four adapters, each plugging into the port it implements:
+ * view, ADR-AIC-0059; run by its own app, coach-vault-view, apps/vault-view-server, since DEC-AIC-0061, 2026-11-30; the view itself is on the ViewLayers slide). Driven side, the four adapters, each plugging into the port it implements:
  * adapter-file-system · NoteStore (the Obsidian vault on disk; the lib is libs/vault/adapter-fs), adapter-markdown · FrontmatterParser
  * (gray-matter), adapter-search · SearchRanker (FlexSearch), adapter-pdf · PdfReader (pdf.js). Not
  * drawn: Digest and randomHex, also from adapter-fs. Static: no
@@ -43,7 +43,7 @@ const buckets = ['projects', 'areas', 'resources', 'archive'].map((name, i) => (
 const DW = 176
 const DH = 96
 const drivers = [
-  { name: 'coach-vault', does: '38 MCP tools', logo: '/images/logos/mcp.svg', tone: 'app', cy: 128 },
+  { name: 'coach-vault-mcp', does: '38 MCP tools', logo: '/images/logos/mcp.svg', tone: 'app', cy: 128 },
   { name: 'adapter-view', does: 'HTTP · JSON', logo: '', tone: 'local', cy: 302 },
 ].map(d => ({ ...d, y: d.cy - DH / 2, ex: leftX(d.cy) }))
 
