@@ -4,13 +4,14 @@ import { useTimeline } from '../theme/composables/useTimeline'
 
 /**
  * The payoff of the climb (MasteryStairs, ClimbCheckpoint): the last step, Teach, is this talk, given at
- * WAWTech 2026 by DOU, Warsaw, on the Growth Stage (Thursday 26 Nov 2026, 14:30–14:55).
+ * meet.js Wrocław, Christmas edition, in Klubokawiarnia Mleczarnia (Thursday 10 Dec 2026, talk #1, ~18:10–18:40).
+ * Was WAWTech 2026, the Growth Stage, until 2026-12-09.
  * 1. On the projector screen, the stairs of ClimbCheckpoint (Read, the Synthesize bridge, Group … Space, Teach)
  *    light up block by block as I hop up them; on Teach (the Protégé Effect, yellow) a flag and confetti,
  *    and under its name "this talk".
  * 2. Below the screen, the hall: stepped rows of seats (rows A–C, two aisles), people in them;
  *    row by row they light up warm: the students. "the students: you".
- * 3. At the foot, the WAWTech logo (its wordmark is the event's name), and the stage.
+ * 3. At the foot, the meet.js logo (mark and wordmark), and the venue, Mleczarnia.
  * No props.
  */
 const { t, at } = useTimeline(7)
@@ -23,7 +24,7 @@ const SCREEN = { x: 22, y: 0, w: 836, h: 172 }
 const GROUND = 154
 const COL = 98
 const W = 88
-const blocks = ['Read', 'Synthesize', 'Group', 'Generate', 'Retrieve', 'Elaborate', 'Space', 'Teach'].map((name, i) => ({
+const blocks = ['Read', 'Synthesize', 'Group', 'Generate', 'Elaborate', 'Retrieve', 'Space', 'Teach'].map((name, i) => ({
   name,
   i,
   x: 52 + i * COL,
@@ -84,7 +85,7 @@ const rowsX = 440 - rowW / 2 - 18
 
 <template>
   <svg class="kt-teachtalk" viewBox="0 0 880 400" role="img"
-    aria-label="A hall at WAWTech in Warsaw, the Growth Stage. On the screen, the climb lights up step by step as I hop up it: Read, the Synthesize bridge, Group, Generate, Retrieve, Elaborate, Space, and on top Teach, the Protégé Effect: a flag and confetti, and under it: this talk. Below the screen, rows A to C of seats with people in them light up: the students, you. At the bottom, the WAWTech logo and the Growth Stage.">
+    aria-label="meet.js Wrocław, in Mleczarnia. On the screen, the climb lights up step by step as I hop up it: Read, the Synthesize bridge, Group, Generate, Elaborate, Retrieve, Space, and on top Teach, the Protégé Effect: a flag and confetti, and under it: this talk. Below the screen, rows A to C of seats with people in them light up: the students, you. At the bottom, the WAWTech logo and the Growth Stage.">
     <defs>
       <clipPath :id="face" clipPathUnits="objectBoundingBox"><circle cx="0.5" cy="0.5" r="0.5" /></clipPath>
       <linearGradient v-for="(g, i) in striped" :id="`${crop}-st${i}`" :key="`st${i}`" x1="0" y1="0" x2="1" y2="0">
@@ -148,9 +149,9 @@ const rowsX = 440 - rowW / 2 - 18
     <!-- the room, and who's in it -->
     <g class="kt-teachtalk__fade" :class="{ 'is-on': at(LIGHT + 0.5) }">
       <path d="M22 352 H 858" class="kt-teachtalk__floor" />
-      <image href="/images/logos/wawtech-white.png" x="26" y="364" width="190" height="21" preserveAspectRatio="xMinYMid meet" />
+      <image href="/images/logos/meetjs.svg" x="26" y="360" width="100" height="28" preserveAspectRatio="xMinYMid meet" />
       <text x="440" y="383" text-anchor="middle" class="kt-teachtalk__you">the students: <tspan class="is-hot">you</tspan></text>
-      <text x="858" y="381" text-anchor="end" class="kt-teachtalk__event">Growth Stage</text>
+      <text x="858" y="381" text-anchor="end" class="kt-teachtalk__event">Mleczarnia · Wrocław</text>
     </g>
   </svg>
 </template>

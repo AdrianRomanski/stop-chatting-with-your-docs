@@ -17,6 +17,5 @@
   color: var(--kt-subtle);
 }
 
-/* the event logo in the frame: WAWTech's wordmark is 9:1, so at the frame's 32px it would run 290px
-   into the slide; 18px keeps it a corner mark */
-.kt-frame__event { height: 18px !important; bottom: 26px !important; }
+/* the event logo in the frame: meet.js's mark and wordmark are 3.5:1, so 26px keeps it a corner mark */
+.kt-frame__event { height: 26px !important; bottom: 24px !important; }

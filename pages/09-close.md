@@ -52,13 +52,13 @@ status: in-progress
 </div>
 
 <!--
-⏱ 0:25 · script: [PAYOFF TeachTalk "climb step 7 · teach"] The last step was this *talk* | pays off slide 9's summit (TEACH, the Protégé Effect) and slide 29's step 7: the stairs, on a cinema screen, light up to Teach, flag and confetti, "this talk"; below, a lecture hall, rows A–C, lights up: the students, you; the WAWTech logo and the Growth Stage at the foot ⏱ 25s
+⏱ 0:25 · script: [PAYOFF TeachTalk "climb step 7 · teach"] The last step was this *talk* | pays off slide 9's summit (TEACH, the Protégé Effect) and slide 29's step 7: the stairs, on a cinema screen, light up to Teach, flag and confetti, "this talk"; below, a lecture hall, rows A–C, lights up: the students, you; the meet.js logo and Mleczarnia · Wrocław at the foot ⏱ 25s
 
 (the stairs light up, I hop) Remember the top of the stairs? Teach. The Protégé Effect: you understand something best when you have to explain it to someone else.
 
 (the flag) So, what about teaching? Ladies and gentlemen: I just did it. (this talk) The last step of my climb was this talk.
 
-(the hall lights up, row by row) And the students were you, here at WAWTech, on the Growth Stage. Every slide, I had to explain it without the notes in front of me, and every question you'll ask me in a minute is the misconception check.
+(the hall lights up, row by row) And the students were you, here at meet.js, in Mleczarnia. Every slide, I had to explain it without the notes in front of me, and every question you'll ask me in a minute is the misconception check.
 
 Thank you.
 -->

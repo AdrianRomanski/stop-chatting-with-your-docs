@@ -1,13 +1,13 @@
 ---
 theme: ./theme
-title: "The Sovereign Mind: Learning with Gemini and Gemma Without Losing Control"
+title: "Stop Chatting with Your Docs: Architecting a Local-First AI Mind Coach in TypeScript with Local Gemma 4 & Cloud Gemini Argon"
 info: |
   "Chat with your docs" feels like understanding, but it isn't. A local-first mind coach in
   TypeScript: Gemma questions you offline on your own notes, and Gemini 4 Argon judges your
   answers without ever seeing the notes.
 colorSchema: dark
 themeConfig:
-  eventLogo: /images/logos/wawtech-white.png
+  eventLogo: /images/logos/meetjs.svg
   speaker:
     name: Adrian Romanski
     handle: ''

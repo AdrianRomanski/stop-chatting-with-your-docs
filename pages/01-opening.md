@@ -1,49 +1,37 @@
 ---
 layout: cover
 scheme: light
+surface: soft
 status: in-progress
-# the entry slide from the organizers' WAWTech template: white, the rings on the right, the WAWTech logo top left
+# the meet.js logo sits above the title here; in the corner it would land on the illustration
 frame: false
-class: kt-wt
-partner: /images/logos/wawtech.png
-partnerLabel: ''
-subtitle: "Learning with Gemini and Gemma Without Losing Control"
-event: '26 November 2026 · Growth Stage'
+partner: /images/logos/meetjs-ink.svg
+partnerLabel: 'meet.js Wrocław · Christmas edition · 10 Dec 2026 · Mleczarnia'
+subtitle: "Architecting a Local-First AI Mind Coach in TypeScript with Local Gemma 4 & Cloud Gemini Argon"
 ---
 
-# The Sovereign Mind
+# Stop Chatting with<br><span class="hot">Your Docs</span>
 
 ::bg::
 
-<img class="kt-wt__bg" src="/images/art/wawtech-cover-bg.webp" alt="">
+<CoverWeave />
 
 <style>
-/* WAWTech's brand colors, from the organizers' template (title magenta, text purple): the one place
-   the deck uses colors that aren't --kt-* roles, because the cover is theirs */
-:global(.slidev-layout.kt-cover.kt-wt) {
-  --kt-wt-title: #ff00aa;
-  --kt-wt-ink: #3f078d;
-  justify-content: flex-start !important;
-  padding: 33px 44px !important;
-  background: #fff !important;
-}
-:global(.kt-wt .kt-wt__bg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-:global(.kt-wt .kt-cover__body) { display: flex; flex-direction: column; height: 100%; max-width: 640px; }
-/* the WAWTech logo first, top left, like the template */
-:global(.kt-wt .kt-cover__partner) { order: -1; margin: 0 0 58px !important; }
-:global(.kt-wt .kt-cover__partner img) { height: 36px !important; width: auto; }
-:global(.kt-wt .kt-cover__title h1) { font-size: 64px; font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; color: var(--kt-wt-title); }
-:global(.kt-wt .kt-cover__sub) { max-width: 640px; text-wrap: balance; margin-top: 18px; font-size: 24px; font-weight: 600; line-height: 1.35; color: var(--kt-hot); opacity: 1; }
-/* name and date at the bottom left, in the template's purple */
-:global(.kt-wt .kt-cover__by) { margin-top: auto; font-size: 28px; font-weight: 500; gap: 14px; color: var(--kt-wt-ink); }
-:global(.kt-wt .kt-cover__logo) { height: 30px; }
-:global(.kt-wt .kt-cover__event) { order: 10; margin: 8px 0 0; font: 500 28px var(--font-family-sans); letter-spacing: 0; text-transform: none; color: var(--kt-wt-ink); }
+:global(.kt-cover__sub) { max-width: 820px; text-wrap: balance; }
+:global(.kt-cover__by) { font-size: 22px; gap: 18px; }
+:global(.kt-cover__logo) { height: 40px; }
+/* the event, meet.js Wrocław, above the title: the bottom belongs to the illustration */
+:global(.slidev-layout.kt-cover) { justify-content: flex-start !important; padding-top: 58px !important; }
+:global(.kt-cover__body) { display: flex; flex-direction: column; }
+:global(.kt-cover__partner) { order: -1; margin: 0 0 18px !important; }
+/* meetjs-ink.svg: meetjs.svg with "meet" in dark ink instead of white, so it reads on the light cover */
+:global(.kt-cover__partner img) { height: 34px !important; width: auto; }
 </style>
 
 <!--
-⏱ 0:20 · script line 11: [COVER] The Sovereign Mind | subtitle: Learning with Gemini and Gemma Without Losing Control
-Status: in-progress. WAWTech's entry slide, rebuilt from the organizers' template (Google Slides, WAWTECH_Template_white, slide 1): the white background with the rings, the WAWTech logo top left, the title in their magenta, name and date in their purple; the subtitle in PushBased red (--kt-hot). Light on a dark talk: a deliberate single-slide override (scheme: light). The slot: Thursday 26 Nov 2026, 14:30–14:55, Growth Stage (25 min).
-The previous cover background, CoverWeave (the woven notes ending on Matrix code rain), is parked in components/ for events without a template; the Matrix rain is set up for NeoGrind by the train slide (TrainOffline) on its own.
+⏱ 0:20 · script line 11: [COVER] Stop Chatting with *Your Docs*
+Status: in-progress 2026-12-09: back to the talk's own cover for meet.js Wrocław, Christmas edition (Thu 10 Dec 2026, Klubokawiarnia Mleczarnia, Włodkowica 5; talk #1, ~18:10–18:40, 30 min; meetup.com/meet-js-wroclaw/events/317459064). Title and subtitle as on the event page. Was WAWTech's template cover (git 5b7da94..5670312). Light soft cover on a dark talk: a deliberate single-slide override (scheme: light).
+The background (CoverWeave) plays once (~20 s) and then holds: a learner links notes from a book, they slide into the .md vault, the brain wires up, then Gemma (local sparring partner) asks and Argon (cloud judge, blind) grades: four checks, one gap redrawn. Then the payoff: the tested brain fills with Matrix code rain that keeps falling while the cover is up. It sets up the Matrix loading scene (NeoGrind), after the train. Re-enter the slide to replay.
 -->
 
 ---
@@ -249,7 +237,7 @@ surface: soft
 
 <!--
 ⏱ 0:35 · script line 12: [INTRO] Who I am | two sections: Web & AI (GDE Angular, GDG Wrocław, meet.js Wrocław); under my name, above the role, a small trophy: JavaScript Hero of the Community 2026 and Robotics (European Rover Challenge main judge, World Robot Olympiad judge, Machinekind community member)
-Soft dark surface. Quick: Adrian, software engineer at PushBased. Google Developer Expert in Angular, and I lead two communities here in Poland: GDG Wrocław and meet.js Wrocław. (the trophy) And last week, at JS Poland, here in Warsaw, the Polish JS community named me JavaScript Hero of the Community, for speaking in all ten meet.js cities in under a year. That's the web and AI side. The other side is robotics: I'm the main judge at the European Rover Challenge, the Mars rover competition, a judge at the World Robot Olympiad, and a member of Machinekind, the robotics and AI collective in Wrocław. Easter egg, not mentioned unless asked: the two badges on the photo are Horde (faction) and Warlock (class) from World of Warcraft. Then into phase 1. Source for the trophy: https://meetjs.pl/js-hero-2026 (JS Awards 2026, 18 Nov 2026, JS Poland, Warsaw).
+Soft dark surface. Quick: Adrian, software engineer at PushBased. Google Developer Expert in Angular, and I lead two communities here in Wrocław: GDG Wrocław and this one, meet.js Wrocław, so welcome to our Christmas edition. (the trophy) And in November, at JS Poland in Warsaw, the Polish JS community named me JavaScript Hero of the Community, for speaking in all ten meet.js cities in under a year. That's the web and AI side. The other side is robotics: I'm the main judge at the European Rover Challenge, the Mars rover competition, a judge at the World Robot Olympiad, and a member of Machinekind, the robotics and AI collective in Wrocław. Easter egg, not mentioned unless asked: the two badges on the photo are Horde (faction) and Warlock (class) from World of Warcraft. Then into phase 1. Source for the trophy: https://meetjs.pl/js-hero-2026 (JS Awards 2026, 18 Nov 2026, JS Poland, Warsaw).
 -->
 
 ---
